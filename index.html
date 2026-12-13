@@ -269,6 +269,10 @@ summary{cursor:pointer}
 .mode-duo .nav button{flex:1;font-size:12.5px;padding:5px 2px}
 .mode-duo .luckbox .hint{font-size:11.5px}
 
+/* 입력이 바뀌어 이전 결과가 된 상태 */
+.res.stale>.output,.res.stale>.luckbox,.res.stale>.relbox,.res.stale>.ambox,.res.stale>.strbox{opacity:.38;filter:grayscale(.6);pointer-events:none}
+.res.stale .stepError,.res .hourwrap .error{font-weight:700}
+
 /* 대운·세운 ↔ 원국 작용 */
 .strip .ldots{display:flex;justify-content:center;gap:3px;height:9px;margin-top:4px;font-style:normal;background:none;padding:0;border-radius:0}
 .strip .ldots i{width:8px;height:8px;border-radius:50%;display:block}
@@ -340,10 +344,7 @@ summary{cursor:pointer}
 .ohb i{display:grid;place-items:center;font:700 12px/1 var(--sans);font-style:normal;min-width:0}
 /* AI 프롬프트 */
 .aidlg{width:min(94%,640px)}
-.aiopts{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}
-.aiopts select{width:auto;flex:1;min-width:130px;text-align:left;font-size:14px;padding:8px}
-.aiopts label{font-weight:500}
-#aiText{width:100%;height:46vh;border:1px solid #d6ddd5;border-radius:10px;padding:10px;font:13.5px/1.6 var(--sans);resize:vertical;background:#fbfcfa}
+#aiText{width:100%;height:52vh;border:1px solid #d6ddd5;border-radius:10px;padding:10px;font:13.5px/1.6 var(--sans);resize:vertical;background:#fbfcfa}
 .aifoot{display:flex;align-items:center;gap:10px;margin-top:8px}.aifoot .go{width:auto;flex:1;margin:0}
 /* 보관함 그룹 */
 .favfilter{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0}
@@ -474,9 +475,8 @@ body.locked #shell{display:none}body:not(.locked) .gate{display:none}
 <a href="https://astro.kasi.re.kr/kor/life/post/calendarData?year=2024" target=_blank rel=noopener>한국천문연구원 달력자료 ↗</a></dialog>
 <dialog id=favDlg class=favdlg><div class=row><h2>★ 보관함</h2><button type=button aria-label=닫기 onclick="this.closest('dialog').close()">×</button></div>
 <p class=hint2>따로 관리하는 사주입니다. 사주기록의 중복 정리와 상관없이 남습니다. 그룹·메모는 칸을 벗어나면 저장됩니다.</p><div id=favFilter class=favfilter></div><datalist id=favGroupList></datalist><div id=favList></div></dialog>
-<dialog id=aiDlg class=aidlg><div class=row><h2>AI 입력 프롬프트</h2><button type=button aria-label=닫기 onclick="this.closest('dialog').close()">×</button></div>
-<p class=hint2>아래 글을 복사해 Claude·ChatGPT·로컬 AI에 그대로 붙여 넣으세요. 화면에서 고른 대운·세운도 함께 들어갑니다.</p>
-<div class=aiopts><select id=aiKind aria-label="풀이 종류"><option value=whole>원국 종합 풀이</option><option value=luck>대운·올해 운 흐름</option><option value=pair>궁합</option></select><select id=aiLen aria-label=길이><option value=mid>보통 길이</option><option value=short>짧게 요약</option><option value=long>자세히</option></select><label><input type=checkbox id=aiSchool checked>학파별 견해 나눠 설명</label></div>
+<dialog id=aiDlg class=aidlg><div class=row><h2 id=aiTitle>AI 프롬프트</h2><button type=button aria-label=닫기 onclick="this.closest('dialog').close()">×</button></div>
+<p class=hint2>복사해서 Claude·ChatGPT 등에 붙여 넣으세요. AI가 원국을 짧게 요약한 뒤 무엇이 궁금한지 객관식으로 물어봅니다. 화면에서 고른 대운·세운도 함께 들어갑니다.</p>
 <textarea id=aiText readonly></textarea><div class=aifoot><small id=aiCount></small><button type=button id=aiCopy class=go>프롬프트 복사</button></div></dialog>
 <dialog id=imgDlg class=imgdlg><div class=row><h2>이미지 저장</h2><button type=button aria-label=닫기 onclick="this.closest('dialog').close()">×</button></div>
 <p class=hint id=imgName></p><img id=imgOut alt="저장할 이미지"><p class=hint>휴대폰에서는 이미지를 길게 눌러 사진에 저장할 수도 있습니다.</p>
@@ -533,7 +533,7 @@ $('gate').onsubmit=async e=>{
  e.preventDefault();$('gateError').textContent=''
  if(!API_URL){let u=$('api').value.trim();if(!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(u)){$('gateError').textContent='웹 앱 주소는 https://script.google.com/macros/s/…/exec 형식입니다.';return}store.set('saju.api',u,true)}
  const pw=$('pw').value;if(!pw){$('gateError').textContent='비밀번호를 입력하세요.';return}
- const btn=$('gate').querySelector('button');btn.disabled=true;btn.textContent='확인 중…'
+ const btn=$('gate').querySelector('button.go');btn.disabled=true;btn.textContent='확인 중…'
  try{
   const keep=$('keep').checked,j=await api({action:'login',pw,keep})
   token=j.token;tokenExp=j.expires;store.set('saju.tok',token,keep);store.set('saju.exp',String(tokenExp),keep)
@@ -592,7 +592,8 @@ const P=[0,1].map(i=>{
  q('cal').onclick=e=>{let b=e.target.closest('button');if(b&&(b.dataset.cal==='1')!==p.st.lunar){setCal(b.dataset.cal==='1');pending(p)}}
  q('unknown').onchange=()=>{q('hour').disabled=q('minute').disabled=q('unknown').checked}
  q('loc').onchange=()=>q('lon').hidden=q('loc').value!=='-1'
- q('form').addEventListener('input',()=>pending(p));q('form').addEventListener('change',()=>pending(p))
+ const onEdit=e=>{if(!e.target.closest('.histrow'))pending(p)}   // 이전 사주 검색·목록은 입력 변경이 아님
+ q('form').addEventListener('input',onEdit);q('form').addEventListener('change',onEdit)
  for(const [id,step] of [['later',1],['earlier',-1],['restore','reset']])q(id).onclick=()=>{try{run(p,step);renderDuo()}catch(err){q('stepError').textContent=err.message}}
  q('fav').onclick=()=>toggleFav(p)
  q('ai').onclick=()=>openPrompt(p)
@@ -604,8 +605,12 @@ const P=[0,1].map(i=>{
 })
 function pending(p){
  if(!p.st.ok)return
- for(const id of ['later','earlier','restore'])p.q(id).disabled=true
- p.q('stepError').textContent='바뀐 입력을 적용하려면 원국 만들기를 누르세요.'
+ // 입력이 바뀌면 화면의 결과는 이전 입력의 것이므로 복사·보관·PNG·AI를 막고 궁합 비교도 지운다
+ p.st.ok=false;p.st.stale=true
+ for(const id of ['later','earlier','restore','fav','png1','png2','copy','ai'])p.q(id).disabled=true
+ p.q('res').classList.add('stale')
+ p.q('stepError').textContent='입력이 바뀌었습니다. 아래는 이전 입력의 결과입니다. 원국 만들기를 누르면 새로 계산합니다.'
+ renderDuo()
 }
 
 /* ---------- 이전에 본 사주 ---------- */
@@ -645,13 +650,16 @@ function applyRecord(p,r){
 
 /* ---------- 보관함 ---------- */
 let favs=[]
-const sajuKey=r=>[String(r.name).trim(),r.hourP,r.dayP,r.monthP,r.yearP].join('|')
+const sajuKey=r=>[String(r.name).trim(),r.sex,r.hourP,r.dayP,r.monthP,r.yearP].join('|')
 const isFav=r=>!!r&&favs.some(f=>f.key===sajuKey(r))
 function updateFavBtn(p){
  const b=p.q('fav'),on=isFav(p.st.rec)
  b.textContent=on?'★ 보관됨':'☆ 보관';b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)
 }
-function setFavs(list){if(Array.isArray(list)){favs=list;P.forEach(p=>{updateFavBtn(p);fillHistory(p)});$('favCount').textContent=favs.length||'';if($('favDlg').open)renderFavs()}}
+let favRedraw=false
+// 보관함 창에서 다른 칸을 고치는 중이면 다시 그리지 않고, 칸을 벗어날 때 그린다 (입력 중인 글자 보호)
+const favEditing=()=>{const a=document.activeElement;return !!a&&a.matches('#favList input')}
+function setFavs(list){if(Array.isArray(list)){favs=list;P.forEach(p=>{updateFavBtn(p);fillHistory(p)});$('favCount').textContent=favs.length||'';if($('favDlg').open){if(favEditing())favRedraw=true;else renderFavs()}}}
 async function toggleFav(p){
  const r=p.st.rec;if(!r)return
  const b=p.q('fav');b.disabled=true
@@ -671,23 +679,24 @@ function renderFavs(){
  $('favFilter').innerHTML=groups.length?['','-',...groups].map(g=>'<button type=button data-g="'+esc(g)+'" aria-pressed="'+(favFilter===g)+'">'+(g===''?'전체 '+favs.length:g==='-'?'그룹 없음':esc(g)+' '+favs.filter(f=>f.group===g).length)+'</button>').join(''):''
  if(!favs.length){box.innerHTML='<p class=empty>보관한 사주가 없습니다.<br>원국 위의 ☆ 보관을 누르면 여기에 모입니다.</p>';return}
  const shown=favs.map((f,i)=>[f,i]).filter(([f])=>!favFilter||(favFilter==='-'?!f.group:f.group===favFilter))
- box.innerHTML=shown.map(([f,i])=>'<div class=favcard data-i="'+i+'">'
+ box.innerHTML=shown.map(([f,i])=>'<div class=favcard data-k="'+esc(f.key)+'">'
   +'<div class=favtop><b>'+esc(f.name)+'</b><span class="'+(f.sex==='여자'?'f':'m')+'">'+esc(f.sex)+'</span><small>'+esc(f.input)+'</small>'+(f.group?'<em class=favg>'+esc(f.group)+'</em>':'')+'</div>'
   +'<div class=favp>'+[f.hourP,f.dayP,f.monthP,f.yearP].map((g,j)=>'<span><small>'+'시일월연'[j]+'</small>'+hz(esc(g))+'</span>').join('')+'</div>'
   +'<div class=favin><input class=favgroup list=favGroupList maxlength=20 placeholder="그룹 (예: 가족)" value="'+esc(f.group||'')+'"><input class=favmemo maxlength=200 placeholder="메모 (관계·특징 등)" value="'+esc(f.memo||'')+'"></div>'
   +'<div class=favbtns>'+(mode==='duo'?'<button type=button data-act=load0>첫째 칸에</button><button type=button data-act=load1>둘째 칸에</button>':'<button type=button data-act=load0>불러오기</button>')+'<button type=button data-act=del class=del>보관 해제</button></div></div>').join('')||'<p class=empty>이 그룹에 보관한 사주가 없습니다.</p>'
 }
+$('favList').addEventListener('focusout',e=>{if(favRedraw&&!(e.relatedTarget&&e.relatedTarget.matches('#favList input'))){favRedraw=false;setTimeout(()=>{if(!favEditing())renderFavs();else favRedraw=true},0)}})
 $('favFilter').onclick=e=>{const b=e.target.closest('button');if(b){favFilter=b.dataset.g;renderFavs()}}
 $('favOpen').onclick=()=>{renderFavs();$('favDlg').showModal();if(token)api({action:'list'}).then(j=>{setFavs(j.favs);setHistory(j.list)}).catch(()=>{})}
 $('favList').onclick=async e=>{
  const btn=e.target.closest('button'),card=e.target.closest('.favcard');if(!btn||!card)return
- const f=favs[+card.dataset.i];if(!f)return
+ const f=favs.find(x=>x.key===card.dataset.k);if(!f)return
  if(btn.dataset.act==='del'){if(!confirm(f.name+' 사주를 보관함에서 뺄까요?'))return;btn.disabled=true;try{setFavs((await api({action:'favDel',key:f.key})).favs)}catch(err){alert(err.message);btn.disabled=false};return}
  $('favDlg').close();applyRecord(P[btn.dataset.act==='load1'?1:0],f)
 }
 $('favList').addEventListener('change',async e=>{
  const t=e.target,isMemo=t.classList.contains('favmemo'),isGroup=t.classList.contains('favgroup');if(!isMemo&&!isGroup)return
- const f=favs[+t.closest('.favcard').dataset.i];if(!f)return
+ const f=favs.find(x=>x.key===t.closest('.favcard').dataset.k);if(!f)return
  try{setFavs((await api(isMemo?{action:'favMemo',key:f.key,memo:t.value}:{action:'favGroup',key:f.key,group:t.value.trim()})).favs)}
  catch(err){alert((isMemo?'메모':'그룹')+'를 저장하지 못했습니다: '+err.message)}
 })
@@ -732,7 +741,8 @@ function resetResult(p,msg){
  q('output').innerHTML='<p class=empty>'+(msg||'출생 정보를 넣고<br>원국 만들기를 누르세요.')+'</p>'
  q('luck').innerHTML='';q('rel').innerHTML='';q('am').innerHTML='';q('str').innerHTML='';q('title').textContent='사주 원국';q('hourName').textContent='';q('hourTime').textContent='';q('stepError').textContent=''
  for(const id of ['fav','png1','png2','copy','ai','later','earlier','restore'])q(id).disabled=true
- Object.assign(p.st,{ok:false,clip:'',name:'',rec:null,A:null,originalWall:undefined,originalUnknown:undefined})
+ Object.assign(p.st,{ok:false,stale:false,clip:'',name:'',rec:null,A:null,sel:null,originalWall:undefined,originalUnknown:undefined})
+ q('res').classList.remove('stale')
  updateFavBtn(p);renderDuo()
 }
 
@@ -760,7 +770,8 @@ function run(p,step=0,check=false){
  const name=q('name').value.trim().replace(/\s+/g,' ')
  if(!name)throw Error('이름을 입력하세요.')
  let y=num('year',lunar?1920:1921,2040),m=num('month',1,12),d=num('day',1,31),unknown=q('unknown').checked,h=unknown?12:num('hour',0,23),mi=unknown?0:num('minute',0,59)
- const inputText=(lunar?'음력'+(q('leap').checked?'(윤달) ':' '):'양력 ')+y+'.'+pad(m)+'.'+pad(d)+' '+(unknown?'시간 모름':pad(h)+':'+pad(mi))
+ const inputOf=()=>(lunar?'음력'+(q('leap').checked?'(윤달) ':' '):'양력 ')+y+'.'+pad(m)+'.'+pad(d)+' '+(unknown?'시간 모름':pad(h)+':'+pad(mi))
+ let inputText=inputOf()
  let day=(Date.UTC(y,m-1,d)-base)/86400000
  if(lunar){
   let j=months.findIndex(a=>a[1]===y&&a[2]===(q('leap').checked?-m:m))
@@ -821,6 +832,9 @@ function run(p,step=0,check=false){
   q('year').value=lunar?String(ly):yy;q('month').value=lunar?pad(Math.abs(lm)):mm;q('day').value=lunar?pad(day-start+1):dd
   if(lunar)q('leap').checked=lm<0
   q('hour').value=solar.slice(11,13);q('minute').value=solar.slice(14)
+  // 보관·기록용 입력값도 옮긴 시각으로 맞춘다 (예전에는 이동 전 시각이 저장됐다)
+  y=+q('year').value;m=+q('month').value;d=+q('day').value;h=+q('hour').value;mi=+q('minute').value;q('unknown').checked=unknown
+  inputText=inputOf()
  }
  q('title').textContent=name+'의 사주 원국'
  q('hourName').innerHTML=unknown?'시주 미상':'시주 '+kor[0][mod(pillars[0],10)]+kor[1][hour]+' '+hz(pair(pillars[0]))
@@ -830,7 +844,7 @@ function run(p,step=0,check=false){
  q('restore').disabled=wall===st.originalWall
  q('stepError').textContent=''
  for(const id of ['fav','png1','png2','copy','ai'])q(id).disabled=false
- st.ok=true
+ st.ok=true;st.stale=false;q('res').classList.remove('stale')
  const raw=JSON.stringify({sex:st.sex,lunar,leap:q('leap').checked,y,m,d,unknown,h:unknown?'':h,mi:unknown?'':mi,loc:q('loc').value,lon:q('lon').value})
  st.rec={raw,name,sex:SEX[st.sex],input:inputText,solar:solarText,lunar:lunarText,place:placeText,settings:settingText,
   hourP:pair(pillars[0]),dayP:pair(pillars[1]),monthP:pair(pillars[2]),yearP:pair(pillars[3]),ohaeng,daeun:luck.intro,daeunList:luck.list,warn:warn.join(' / '),text:st.clip}
@@ -1365,18 +1379,12 @@ function pairCompare(){
   +'<p class=hint2>'+(fill.length?fill.join('<br>'):'한쪽에만 없는 오행을 상대가 채워 주는 경우는 없습니다.')+(both.length?'<br>두 사람 모두 없는 오행: '+both.join(' '):'')+'</p>'
   +'<h3 class=amh>대운 흐름 나란히</h3>'+daeunTimeline()
 }
-const pairCompareText=()=>{
- const [a,b]=[P[0].st,P[1].st],As=[a.A,b.A]
- return '[궁합 비교]\n'+a.name+'에게 '+b.name+' 일간 '+han[0][As[1].ds]+' = '+E.star(As[0].ds,As[1].ds)+'\n'+b.name+'에게 '+a.name+' 일간 '+han[0][As[0].ds]+' = '+E.star(As[1].ds,As[0].ds)
-  +'\n오행 '+a.name+' '+As[0].counts.map((v,j)=>'木火土金水'[j]+v).join(' ')+' / '+b.name+' '+As[1].counts.map((v,j)=>'木火土金水'[j]+v).join(' ')
-  +'\n[일간의 힘 · '+a.name+']\n'+strengthText(As[0])+'\n[일간의 힘 · '+b.name+']\n'+strengthText(As[1])
-}
 /** 두 사람 대운을 같은 연도 축에 나란히 (올해 기준 앞 20년 ~ 뒤 40년) */
 function daeunTimeline(){
- const cy=new Date(Date.now()+540*60000).getUTCFullYear(),Y0=Math.floor((cy-20)/10)*10,Y1=Y0+60
+ const cy=new Date(Date.now()+540*60000).getUTCFullYear(),Y0=cy-20,Y1=cy+40
  const X0=58,X1=340,x=y=>X0+(Math.min(Math.max(y,Y0),Y1)-Y0)/(Y1-Y0)*(X1-X0)
  let g=''
- for(let y=Y0;y<=Y1;y+=10)g+='<line x1="'+x(y)+'" y1="14" x2="'+x(y)+'" y2="104" stroke="#e3e8e2"/><text x="'+x(y)+'" y="118" text-anchor="middle" font-size="10" fill="#6b7a72">'+y+'</text>'
+ for(let y=Math.ceil(Y0/10)*10;y<=Y1;y+=10)g+='<line x1="'+x(y)+'" y1="14" x2="'+x(y)+'" y2="104" stroke="#e3e8e2"/><text x="'+x(y)+'" y="118" text-anchor="middle" font-size="10" fill="#6b7a72">'+y+'</text>'
  P.forEach((p,k)=>{
   const st=p.st,y0=22+k*42,list=st.daeun||[]
   g+='<text x="2" y="'+(y0+21)+'" font-size="12" font-weight="700" fill="#243f38">'+svgEsc(st.name.slice(0,4))+'</text>'
@@ -1394,39 +1402,59 @@ function daeunTimeline(){
 }
 
 /* ---------- AI 입력 프롬프트 ---------- */
+/* ---------- AI 입력 프롬프트 (짧게 · AI가 객관식으로 되묻게) ---------- */
 let aiTarget=null
-const AI_KIND={whole:'원국 종합 풀이',luck:'대운·올해 운 흐름',pair:'궁합'}
+const amShort=r=>r.w+' '+r.l.c+r.r.c+' '+r.name+'→'+'木火土金水'[r.el]+'('+r.tags.map(t=>AM.TAGS[t]).join('·')+')'
+const strengthShort=A=>{const r=E.strength(A),f=(l,n)=>l+(n?'('+n+')':'')
+ return '간이·본기 '+f(r.lean,r.leanNote)+' / 간이·사령 '+f(r.sar.lean,r.sar.leanNote)+' / 통근 '+f(r.root.lean,r.root.note)+' / 점수(대표 오행) '+Math.round(r.score.a/r.score.max*1000)/10+'점 '+r.score.la+' / 점수(지장간) '+Math.round(r.score.b/r.score.max*1000)/10+'점 '+r.score.lb}
+/** 한 사람의 원국을 AI가 읽기 좋게 줄 단위로 요약 */
+function aiData(st){
+ const A=st.A,r=st.rec,P=A.P,by=f=>P.map(p=>p?f(p):'미상').join(' · ')
+ const rs=x=>x.k==='충'?x.s.replace(/충 (\d)/,'충(위력 $1)'):x.s
+ const rel=E.relations(P).filter(x=>x.k!=='우합').map(x=>x.w+' '+x.c+' '+rs(x)).join(', ')
+ const am=E.amRelations(P).filter(x=>amRank(x)<2).map(amShort).join(', ')
+ const sign=P.filter(Boolean).map(p=>{const s=E.signs(A.ds,p.a,p.z,A.noble);return s.length?'시일월연'[p.j]+'주 '+s.join('·'):''}).filter(Boolean).join(' / ')
+ const L=['이름: '+st.name+' ('+SEX[st.sex]+')',
+  '출생: '+r.input+(/^음력/.test(r.input)?' (양력 '+r.solar+')':' (음력 '+r.lunar+')')+' · '+r.place,
+  '원국(시·일·월·연): '+by(p=>E.gz(p.n)),
+  '천간 십성: '+by(p=>p.j===1?'일간':A.star(p.a)),
+  '지지 십성: '+by(p=>A.branchStar(p.z)),
+  '지장간: '+by(p=>han[1][p.z]+'('+[...E.HIDDEN[p.z]].map(c=>han[0][kor[0].indexOf(c)]).join('')+')'),
+  '12운성: '+by(p=>A.stage(p.z)),
+  '오행 개수: '+A.counts.map((v,j)=>'木火土金水'[j]+v).join(' '),
+  '간지 작용: '+(rel||'없음'),
+  '암합(본기설·통록합·암명합): '+(am||'없음'),
+  '신살·귀인: '+(sign||'없음')+' / 공망 年'+A.vy+' 日'+A.vd,
+  '일간의 힘(학파별): '+strengthShort(A),
+  '대운: '+(st.daeun||[]).map((d,k)=>(d.y-st.by+1)+'세('+d.y+') '+E.gz(d.n)+(k===st.cur?'←현재':'')).join(' · ')]
+ if(st.sel)L.push('화면에서 고른 운: '+st.sel.range,'대운–원국: '+(st.sel.drel||'첫 대운 전'),'세운: '+st.sel.seun,'세운–원국: '+st.sel.srel)
+ return L.join('\n')
+}
 function buildPrompt(){
- const kind=$('aiKind').value,len=$('aiLen').value,school=$('aiSchool').checked
- const lenTxt={short:'핵심만 10줄 안팎으로 짧게',mid:'항목별로 적당한 길이로',long:'항목마다 근거를 들어 자세히'}[len]
- const rules=['아래 [계산 결과]는 만세력 프로그램이 계산한 값이다. 간지·십성·운성 등은 이 값만 근거로 쓰고, 새로 계산하거나 지어내지 마라.',
-  school?'신강·신약, 용신, 암합 범위, 합화 여부처럼 학파마다 갈리는 부분은 견해를 나눠 설명하고, 어느 견해를 따랐는지 밝혀라.':'해석이 갈리는 부분은 그렇다고 짧게 밝혀라.',
-  '좋다·나쁘다를 단정하지 말고, 성향과 흐름을 설명하는 방식으로 써라. 건강·법률·재정 결정은 전문가와 상의하라고 덧붙여라.',
-  '한국어로, '+lenTxt+' 써라.']
- let task,data
- if(kind==='pair'){
-  const [a,b]=[P[0].st,P[1].st]
-  task='두 사람의 궁합을 풀이해라. 순서: 1) 두 일간의 관계(서로에게 어떤 십성인지) 2) 오행 보완 3) 두 사람 사이 간지 작용과 암합 4) 같은 시기 대운 흐름 5) 서로 맞춰 가면 좋을 점.'
-  const cross=E.cross(a.A.P,b.A.P).map(r=>r.k+' '+r.w+' '+r.c+': '+r.d).join('\n')
-  const am=E.amCross(a.A.P,b.A.P,[a.name,b.name]).filter(r=>amRank(r)<2).map(amText).join('\n')
-  data='['+a.name+']\n'+a.clip+'\n\n['+b.name+']\n'+b.clip+'\n\n'+pairCompareText()+'\n[두 사람 사이 간지 작용(같은 자리)]\n'+(cross||'없음')+'\n[두 사람 사이 암합(본기설·통록합·암명합 기본)]\n'+(am||'없음')
+ const pair=aiTarget==='pair'
+ let data,ask
+ if(pair){
+  const [a,b]=[P[0].st,P[1].st],As=[a.A,b.A]
+  const cross=E.cross(As[0].P,As[1].P).filter(x=>x.k!=='우합').map(x=>x.w+' '+x.c+' '+(x.k==='충'?x.s.replace(/충 (\d)/,'충(위력 $1)'):x.s)).join(', ')
+  const am=E.amCross(As[0].P,As[1].P,[a.name,b.name]).filter(x=>amRank(x)<2).map(amShort).join(', ')
+  data='[1] '+aiData(a)+'\n\n[2] '+aiData(b)+'\n\n[두 사람 사이]\n'
+   +a.name+'에게 '+b.name+'의 일간 = '+E.star(As[0].ds,As[1].ds)+' / '+b.name+'에게 '+a.name+'의 일간 = '+E.star(As[1].ds,As[0].ds)
+   +'\n같은 자리 간지 작용: '+(cross||'없음')+'\n암합: '+(am||'없음')
+  ask=['먼저 두 사람 관계의 특징을 3줄 이내로 요약해라.',
+   '풀이를 길게 쓰지 말고, 내가 무엇이 궁금한지 객관식으로 물어라. 두 사람에게 맞춘 보기 6~8개에 번호를 붙여라(예: 성향 차이, 끌리는 점, 부딪히기 쉬운 지점, 같은 시기 대운 흐름, 함께 살 때, 서로 맞춰 갈 점).']
  }else{
-  const st=aiTarget.st
-  task=kind==='luck'?'이 사람의 운 흐름을 풀이해라. 순서: 1) 지금 대운의 성격과 원국과의 작용 2) 올해 세운과 원국·대운과의 작용 3) 앞으로 3년 흐름 4) 유의할 점.'
-   :'이 사람의 원국을 종합 풀이해라. 순서: 1) 일간과 일간의 힘(학파별 판정을 비교) 2) 오행·십성 분포 3) 간지 작용과 암합 4) 신살은 참고로만 5) 대운 흐름 요약.'
-  data=st.clip+'\n[일간의 힘 · 학파별 간이 판정]\n'+strengthText(st.A)
+  data=aiData(aiTarget.st)
+  ask=['먼저 이 원국의 특징을 3줄 이내로 요약해라.',
+   '풀이를 길게 쓰지 말고, 내가 무엇이 궁금한지 객관식으로 물어라. 이 원국에 맞춘 보기 6~8개에 번호를 붙여라(예: 성향, 일·적성, 재물, 연애·결혼, 건강 경향, 현재 대운, 올해 운).']
  }
- $('aiText').value='[역할]\n너는 명리학(사주) 해석을 돕는 상담가다.\n\n[규칙]\n'+rules.map(r=>'- '+r).join('\n')+'\n\n[요청 · '+AI_KIND[kind]+']\n'+task+'\n\n[계산 결과]\n'+data
+ const rules=['아래 데이터는 만세력 프로그램이 계산한 값이다. 간지·십성을 새로 계산하거나 고치지 말고 이 값만 근거로 삼아라.',...ask,
+  "마지막 보기는 항상 '기타(직접 입력)'로 두고, 여러 개를 골라도 된다고 알려라.",
+  '내가 번호를 고르면 그 주제만 짧게 답하고, 다음에 볼 것을 다시 객관식(+기타)으로 물어라.',
+  '학파마다 갈리는 해석은 갈린다고 한 줄로 밝히고, 단정하거나 겁주는 표현은 쓰지 마라.']
+ $('aiText').value='[요청]\n'+rules.map((x,i)=>(i+1)+'. '+x).join('\n')+'\n\n[사주 데이터]\n'+data
  $('aiCount').textContent=$('aiText').value.length.toLocaleString()+'자'
 }
-function openPrompt(target){
- aiTarget=target
- const pair=target==='pair'
- $('aiKind').querySelector('[value=pair]').hidden=!pair
- for(const v of ['whole','luck'])$('aiKind').querySelector('[value='+v+']').hidden=pair
- $('aiKind').value=pair?'pair':'whole'
- buildPrompt();$('aiDlg').showModal()
-}
+function openPrompt(target){aiTarget=target;$('aiTitle').textContent=target==='pair'?'궁합 AI 프롬프트':'AI 프롬프트';buildPrompt();$('aiDlg').showModal()}
 
 const engineOpt=()=>({gengChou:$('noble').value==='1',salMode:$('sal').value})
 
@@ -1481,6 +1509,7 @@ function renderLuck(p,{pillars,kst,list,i,day,unknown,month,year}){
  const forward=mod(year,2)===st.sex,dir=forward?1:-1,j=i+(forward?1:0),gap=Math.abs(kst-list[j]),round=$('rule').value==='1'
  const age=Math.max(1,Math.round(gap/4320)),yrs=Math.floor(gap/4320),mos=Math.floor(gap%4320/360),days=Math.floor(gap%360/12)
  const birth=new Date(base+day*86400000),by=birth.getUTCFullYear(),bm=birth.getUTCMonth(),bd=birth.getUTCDate()
+ const sb=Math.min(by,year+4),ageOf=y=>Math.max(1,y-by+1)   // sb: 입춘 기준 출생 연도(1~2월 입춘 전 출생이면 전년)
  const start=n=>{if(round)return Date.UTC(by+age-1+n*10,0,1)
   let y=by+yrs+n*10,m=bm+mos;return Date.UTC(y,m,Math.min(bd,new Date(Date.UTC(y,m+1,0)).getUTCDate())+days)}
  const date=t=>new Date(t).toISOString().slice(0,10).replaceAll('-','.'),yr=t=>new Date(t).getUTCFullYear()
@@ -1491,13 +1520,14 @@ function renderLuck(p,{pillars,kst,list,i,day,unknown,month,year}){
  const daeunRows=Array.from({length:10},(_,k)=>{const n=month+dir*(k+1);return (yr(start(k))-by+1)+'세('+yr(start(k))+(round?'':' '+date(start(k)))+') '+E.gz(n)+' '+luckLine(n)})
  const daeunList=Array.from({length:10},(_,k)=>(yr(start(k))-by+1)+'세 '+E.gz(month+dir*(k+1))).join(' ')
  const lastYear=yr(start(10)-86400000)
- const seunAll=[];for(let y=by;y<=lastYear;y++){const n=y-4;seunAll.push(y+' '+E.gz(n)+'('+star(mod(n,10))+'/'+branchStar(mod(n,12))+'·'+stage(mod(n,12))+')')}
+ const seunAll=[];for(let y=sb;y<=lastYear;y++){const n=y-4;seunAll.push(y+' '+E.gz(n)+'('+star(mod(n,10))+'/'+branchStar(mod(n,12))+'·'+stage(mod(n,12))+')')}
  const report=['[원국 표]',...matrix.map(a=>a.join(' ')),E.report(A),
   '[대운] '+intro,...daeunRows.map(x=>'  '+x),
-  '[세운 전체 '+by+'~'+lastYear+'] (천간 십성/지지 십성·12운성)',seunAll.join(', ')].join('\n')
- const original=st.clip+'\n'+report
+  '[세운 전체 '+sb+'~'+lastYear+'] (천간 십성/지지 십성·12운성)',seunAll.join(', ')].join('\n')
+ const original=st.clip+'\n'+report+'\n[일간의 힘 · 학파별 간이 판정]\n'+strengthText(A)
  st.daeun=Array.from({length:10},(_,k)=>({y:yr(start(k)),n:month+dir*(k+1)}));st.by=by
  let current=-1;while(current<9&&start(current+1)<=now)current++
+ st.cur=current
  let chosen=Math.max(0,current),selected=sy,drelText=''
  p.q('output').querySelector('.sub').insertAdjacentHTML('beforeend','<br>세는나이 · '+(cy>=by?cy+'년 '+(cy-by+1)+'세':'출생 연도 1세'))
  L.innerHTML='<div class=row><h2>대운 <span class=tag>'+(forward?'순행':'역행')+' · 10년 단위</span></h2><button type=button class=jump data-k=today>현재 운 보기</button></div><p>'+intro+'</p><div data-k=big class=strip></div><div class=summary data-k=range></div><div data-k=drel></div><div class="row annual"><h2>세운 <span class=tag>입춘 기준</span></h2><div class=nav><button type=button data-k=prev>‹ 이전 대운</button><button type=button data-k=next>다음 대운 ›</button></div></div><div class=strip data-k=small></div><div class=summary data-k=reading aria-live=polite></div><div data-k=srel></div>'+LUCK_LEGEND+'<small class=hint>출생 연도를 1세로 계산합니다. 대운을 선택하면 해당 기간의 세운이 표시됩니다. 붉은 숫자는 현재 운입니다.</small>'
@@ -1509,21 +1539,22 @@ function renderLuck(p,{pillars,kst,list,i,day,unknown,month,year}){
  function reveal(k){let el=lq(k),btn=el.querySelector('[aria-pressed=true]');if(btn)el.scrollLeft+=btn.getBoundingClientRect().left-el.getBoundingClientRect().left-(el.clientWidth-btn.offsetWidth)/2}
  function read(){
   let n=selected-4,a=mod(n,10),b=mod(n,12)
-  let msg=selected+'년 '+(selected-by+1)+'세 · '+title(n)+' · 천간 '+star(a)+' · 지지 '+branchStar(b)+' · '+stage(b)+' · '+sal(b,-1)
+  let msg=selected+'년 '+ageOf(selected)+'세 · '+title(n)+' · 천간 '+star(a)+' · 지지 '+branchStar(b)+' · '+stage(b)+' · '+sal(b,-1)
   if(!round)for(let k=0;k<=10;k++)if(yr(start(k))===selected)msg+=' · '+date(start(k))+' 교운(추정) '+(k?title(month+dir*k):'첫 대운 전')+' → '+title(month+dir*(k+1))
   lq('reading').innerHTML=hz(msg)
   for(let el of lq('small').children)el.setAttribute('aria-pressed',+el.dataset.key===selected)
   const srows=E.luckRel(n,A.P)
   lq('srel').innerHTML=luckRelHTML(srows,'세운 '+E.gz(n))
+  st.sel={range:lq('range').textContent,drel:drelText,seun:msg,srel:luckRelText(srows)}
   st.clip=original+'\n[화면에서 선택한 운] '+lq('range').textContent+(drelText?'\n대운–원국 작용: '+drelText:'')+'\n'+msg+'\n세운–원국 작용: '+luckRelText(srows)
   reveal('small')
  }
  function paint(){
-  let all='',first=chosen<0?by:yr(start(chosen)),last=yr(start(chosen+1)-86400000)
+  let all='',first=chosen<0?sb:yr(start(chosen)),last=yr(start(chosen+1)-86400000)
   if(chosen<0)last=Math.max(first,last)
   // 세운 칸 범위는 대운 범위와 따로 둔다: 현재 대운이면 입춘 전 지난해 세운도 함께 보여 준다
   let from=first,to=last
-  if(chosen===current&&sy>=by){from=Math.min(first,sy);to=Math.max(last,sy)}
+  if(chosen===current&&sy>=sb){from=Math.min(first,sy);to=Math.max(last,sy)}
   for(let k=0;k<10;k++)all+=card(month+dir*(k+1),k,(yr(start(k))-by+1)+'세',yr(start(k))+'년',chosen===k,current===k)
   lq('big').innerHTML=all
   let msg=chosen<0?'첫 대운 전 · 출생부터 '+(round?yr(start(0))+'년':date(start(0)))+' 이전':title(month+dir*(chosen+1))+' 대운 · '+(round?first+'년 ~ '+last+'년':date(start(chosen))+' ~ '+date(start(chosen+1)-86400000))
@@ -1532,7 +1563,7 @@ function renderLuck(p,{pillars,kst,list,i,day,unknown,month,year}){
   if(chosen>=0){const dn=month+dir*(chosen+1),drows=E.luckRel(dn,A.P);lq('drel').innerHTML=luckRelHTML(drows,'대운 '+E.gz(dn));drelText=luckRelText(drows)}else{lq('drel').innerHTML='';drelText=''}
   if(!Number.isFinite(selected)||selected<from||selected>to)selected=sy>=from&&sy<=to?sy:first
   let small=''
-  for(let y=from;y<=to;y++)small+=card(y-4,y,y+'년',y-by+1+'세',y===selected,y===sy)
+  for(let y=from;y<=to;y++)small+=card(y-4,y,y+'년',ageOf(y)+'세',y===selected,y===sy)
   lq('small').innerHTML=small
   lq('prev').disabled=chosen<0||chosen===0&&start(0)<=birth.getTime()
   lq('prev').textContent=chosen===0?'‹ 첫 대운 전':'‹ 이전 대운'
@@ -1558,7 +1589,7 @@ $('form').onsubmit=async e=>{
  // 1단계: 모든 사람의 입력을 먼저 검증한다. 한 명이라도 틀리면 아무 결과도 새로 그리지 않는다
  for(const p of ps){p.q('error').textContent='';try{run(p,0,true)}catch(err){p.q('error').textContent=err.message;failed=true}}
  if(failed){
-  for(const p of ps)if(p.st.ok)resetResult(p,'입력을 고친 뒤<br>원국 만들기를 다시 누르세요.')
+  for(const p of ps)if(p.st.ok||p.st.stale)resetResult(p,'입력을 고친 뒤<br>원국 만들기를 다시 누르세요.')
   $('logStatus').classList.remove('bad');$('logStatus').textContent='입력 오류가 있어 계산하지 않았습니다. 시트에도 기록하지 않았습니다.'
   return
  }
@@ -1621,7 +1652,6 @@ $('pairPng').onclick=()=>{
  if(!P[0].st.ok||!P[1].st.ok){alert('두 사람의 원국을 먼저 만드세요.');return}
  exportPng(stage=>{stage.append(head(),cleanClone($('duoBoard')),cleanClone($('cmpBox')),cleanClone($('crossBox')),cleanClone($('amDuo')),cleanClone($('strDuo')))},720,P[0].st.name+'_'+P[1].st.name+'_궁합')
 }
-$('aiKind').onchange=$('aiLen').onchange=$('aiSchool').onchange=buildPrompt
 $('aiCopy').onclick=async()=>{const b=$('aiCopy');try{await navigator.clipboard.writeText($('aiText').value);b.textContent='복사 완료';setTimeout(()=>b.textContent='프롬프트 복사',1600)}catch{$('aiText').select();document.execCommand('copy')}}
 $('pairAi').onclick=()=>{if(!P[0].st.ok||!P[1].st.ok){alert('두 사람의 원국을 먼저 만드세요.');return}openPrompt('pair')}
 loadHistory()
