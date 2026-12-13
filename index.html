@@ -1072,15 +1072,16 @@ E.amRelations=function(P){
  for(let i=0;i<ps.length;i++)for(let j=i+1;j<ps.length;j++)for(const r of E.amBranch(ps[i].z,ps[j].z))rows.push({...r,k:'지지 암합',w:L[ps[i].j]+'지–'+L[ps[j].j]+'지'})
  return amSort(rows)
 }
-/** 두 사람 사이: 같은 자리 지지끼리 + 한 사람의 천간과 상대 지지 */
+/** 두 사람 사이: 모든 자리 조합 (지지끼리, 한 사람의 천간과 상대 지지). 일주가 걸린 것을 먼저 */
 E.amCross=function(PA,PB,names){
- const rows=[],L='시일월연'
- for(let j=0;j<4;j++){const a=PA[j],b=PB[j];if(!a||!b)continue
-  for(const r of E.amBranch(a.z,b.z))rows.push({...r,k:'지지 암합',w:L[j]+'지끼리 ('+names[0]+'–'+names[1]+')'})
-  for(const r of E.amStemBranch(a.a,b.z,false))rows.push({...r,k:'암명합',w:names[0]+' '+L[j]+'간–'+names[1]+' '+L[j]+'지'})
-  for(const r of E.amStemBranch(b.a,a.z,false))rows.push({...r,k:'암명합',w:names[1]+' '+L[j]+'간–'+names[0]+' '+L[j]+'지'})
+ const rows=[],L='시일월연',PR=[1,2,3,0]   // 일 > 월 > 연 > 시 순으로 앞에
+ for(let i=0;i<4;i++)for(let j=0;j<4;j++){const a=PA[i],b=PB[j];if(!a||!b)continue
+  const pr=Math.min(PR[i]===undefined?9:PR.indexOf(i),PR.indexOf(j))+(i===j?0:.5)
+  for(const r of E.amBranch(a.z,b.z))rows.push({...r,k:'지지 암합',w:names[0]+' '+L[i]+'지–'+names[1]+' '+L[j]+'지',pr})
+  for(const r of E.amStemBranch(a.a,b.z,false))rows.push({...r,k:'암명합',w:names[0]+' '+L[i]+'간–'+names[1]+' '+L[j]+'지',pr})
+  for(const r of E.amStemBranch(b.a,a.z,false))rows.push({...r,k:'암명합',w:names[1]+' '+L[j]+'간–'+names[0]+' '+L[i]+'지',pr})
  }
- return amSort(rows)
+ return rows.sort((x,y)=>amRank(x)-amRank(y)||x.pr-y.pr||y.tags.length-x.tags.length)
 }
 const amText=r=>r.k+' '+r.w+': '+r.l.c+(r.l.hid?'('+r.l.pos+' '+r.l.hid+')':'')+'·'+r.r.c+'('+r.r.pos+' '+r.r.hid+') → '+r.name+' → '+'木火土金水'[r.el]+' ['+r.tags.map(t=>AM.TAGS[t]).join('·')+']'
 function amChip(x){
@@ -1104,7 +1105,7 @@ function amSection(A,name){
   +amList(E.amRelations(A.P),'원국 안에 암합이 없습니다.')+AM_LEGEND+AM_NOTE
 }
 function amDuoSection(As,names){
- return '<div class=sect><h2>암합</h2><span class=tag>참고 · 학파별</span></div><p class=hint2>두 사람 사이(같은 자리 기둥끼리, 한 사람의 천간과 상대 지지)와 각자의 원국 안에서 지장간이 합하는 곳입니다.</p>'
+ return '<div class=sect><h2>암합</h2><span class=tag>참고 · 학파별</span></div><p class=hint2>두 사람 사이(자리에 상관없이 모든 지지끼리, 한 사람의 천간과 상대 지지)와 각자의 원국 안에서 지장간이 합하는 곳입니다. 일주가 걸린 것을 먼저 보여 줍니다.</p>'
   +'<h3 class=amh>두 사람 사이</h3>'+amList(E.amCross(As[0].P,As[1].P,names),'같은 자리 기둥 사이에 암합이 없습니다.')
   +names.map((n,k)=>'<h3 class=amh>'+esc(n)+' 원국 안</h3>'+amList(E.amRelations(As[k].P),'원국 안에 암합이 없습니다.')).join('')+AM_LEGEND+AM_NOTE
 }
