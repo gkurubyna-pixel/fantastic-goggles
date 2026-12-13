@@ -19,7 +19,7 @@ svg:not(.art):not(.relsvg){width:17px;height:17px;stroke:currentColor;fill:none;
 em{font:normal 20px var(--serif);color:#fff;background:#ab503d;border-radius:6px;padding:2px 6px}
 
 /* 오행 색 글자 */
-.hz{font-weight:inherit}.h0{color:#1f6b4c}.h1{color:#b03a2a}.h2{color:#9a6a0c}.h3{color:#5b6770}.h4{color:#24507e}
+.hz{font-weight:inherit}.h0{color:#18613f}.h1{color:#ad2f20}.h2{color:#8c5d00}.h3{color:#4a5660}.h4{color:#1d4774}
 
 /* 머리 */
 header{display:flex;align-items:center;justify-content:space-between;height:64px;border-bottom:1px solid var(--line);gap:10px}
@@ -89,7 +89,7 @@ summary{cursor:pointer}
 .hourbar button:enabled:active{background:#235947;color:#fff}
 .hourread{flex:1;line-height:1.4;word-break:keep-all}
 .hourread b{font-size:17px;display:block}
-.hourread span{color:#435e54;font-size:14px;font-variant-numeric:tabular-nums}
+.hourread>span{color:#3d564c;font-size:14px;font-weight:500;font-variant-numeric:tabular-nums}
 .stepError{color:#9c402f;font-size:13.5px;margin-top:4px}.stepError:empty{display:none}
 .output .empty{color:var(--faint);font-size:15px;margin:28px 0;text-align:center}
 .who{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
@@ -102,33 +102,35 @@ summary{cursor:pointer}
 
 /* 원국 표 (혼자 보기·PNG) */
 .chart{margin:14px 0 6px;container-type:inline-size}
-.book{width:100%;border-collapse:collapse;table-layout:fixed;text-align:center;font-size:clamp(15px,5cqw,20px);letter-spacing:-.04em;line-height:1.5;background:#fff}
+.book{width:100%;border-collapse:collapse;table-layout:fixed;text-align:center;font-size:clamp(15px,5cqw,20px);font-weight:500;color:#1d332c;letter-spacing:-.03em;line-height:1.5;background:#fff}
 .book td{padding:5px 0;border-bottom:1px solid #e2e7e1;overflow-wrap:anywhere;word-break:keep-all}
 .book .cap td{background:#edf2ed;padding:8px 0;font-weight:700;line-height:1.3}
 .book .cap td:nth-child(2){background:#dcebe2;color:#175441}
 .book .cap td:first-child{border-radius:10px 0 0 0}.book .cap td:last-child{border-radius:0 10px 0 0}
 .book .cap small{display:block;font-size:.78em;font-weight:600;color:#53645c;font-family:var(--sans)}
-.book small{font-size:.82em;color:var(--mut)}
+.book small{font-size:.84em;color:#3f5048;font-weight:500}
 .tint{background:#fcf6e6}
-.book .tint td{font-size:.84em}
+.book .tint td{font-size:.86em;font-weight:600;color:#6b4e12}
 .book .me{font:700 1em var(--sans);color:#166447}
 .book .boxes td{padding:6px 0}
 .sq{position:relative;display:grid;place-items:center;width:70%;max-width:96px;aspect-ratio:1;margin:5px auto;border:1px solid rgba(28,49,43,.08);border-radius:clamp(8px,2.4cqw,14px);font:600 clamp(30px,11.5cqw,62px)/1 "Noto Sans CJK KR","Malgun Gothic",sans-serif;letter-spacing:0}
 .e0{background:#217657;color:#fff}.e1{background:#ba433b;color:#fff}.e2{background:#f6d178;color:#513609}.e3{background:#f2f3f4;color:#39434b;border-color:#cdd3d6}.e4{background:#303d4b;color:#fff}
 .tfs{position:absolute;top:-7px;right:-7px;display:flex;gap:2px}
-.tf{display:grid;place-items:center;width:clamp(17px,5.2cqw,26px);height:clamp(17px,5.2cqw,26px);border-radius:50%;background:#fff;border:1.5px solid currentColor;font:700 clamp(10px,3.2cqw,15px)/1 var(--sans);font-style:normal;box-shadow:0 1px 3px #0002}
-.roots span{display:block;line-height:1.7}.roots i{font-style:normal;color:var(--mut);font-size:.86em}
-.book .naeum td{font-size:.9em;color:#3d5249}
-.book .links td{font-size:.78em;line-height:1.45;border:0;padding:2px 0}
-.book .links b{color:#785b24}
+.tf{display:grid;place-items:center;width:clamp(18px,5.6cqw,28px);height:clamp(18px,5.6cqw,28px);border-radius:50%;background:#fff;border:2px solid currentColor;font:800 clamp(11px,3.4cqw,16px)/1 var(--sans);font-style:normal;box-shadow:0 1px 3px #0002}
+.roots td>span{display:block;line-height:1.75;white-space:nowrap}
+.roots .hz{font-weight:700;font-size:1.06em}
+.roots i{font-style:normal;color:#3f5048;font-size:.84em;font-weight:500;margin-left:2px}
+.book .naeum td{font-size:.9em;color:#2f4840}
+.book .links td{font-size:.88em;font-weight:600;color:#5a4410;line-height:1.5;border:0;padding:3px 0}
+.book .links b{color:#7a4f0a;font-weight:800}
 .book .counts{padding:8px 6px}
-.book .meta{color:#53645c;font-size:.8em;word-break:keep-all;padding:6px 4px}
-.book .clean td{border:0;padding:2px 0;font-size:.86em}
-.book .blue td{color:#335c80;font-weight:600;vertical-align:top;padding-bottom:10px;word-break:keep-all}
+.book .meta{color:#2f4840;font-size:.86em;font-weight:500;word-break:keep-all;padding:6px 4px}
+.book .clean td{border:0;padding:3px 0;font-size:.9em;color:#22382f}
+.book .blue td{color:#1f4f7a;font-weight:700;vertical-align:top;padding-bottom:10px;word-break:keep-all}
 .switches{display:flex;justify-content:space-around;align-items:center;flex-wrap:wrap;gap:4px 10px;padding:8px 0}
 .switches label{font-size:14px;font-weight:500;font-family:var(--sans);cursor:pointer;gap:5px}
 .hide0 .f0,.hide1 .f1,.hide2 .f2,.hide3 .f3{display:none}
-.tfnote{font-size:12.5px;color:var(--mut);margin:6px 0 0}
+.tfnote{font-size:13px;color:#3f5048;margin:6px 0 0}
 
 /* 오행 막대 */
 .oh{display:flex;gap:3px;height:26px;border-radius:7px;overflow:hidden}
@@ -203,12 +205,12 @@ summary{cursor:pointer}
 .mode-duo .hourbar{flex-wrap:wrap;gap:5px;padding:6px}
 .mode-duo .steppers{grid-template-columns:1fr 1fr;width:100%}
 .mode-duo .hourbar button{min-height:34px;font-size:13px;padding:2px 4px}
-.mode-duo .hourread{text-align:center}.mode-duo .hourread b{font-size:14px}.mode-duo .hourread span{font-size:12.5px}
+.mode-duo .hourread{text-align:center}.mode-duo .hourread b{font-size:14px}.mode-duo .hourread>span{font-size:12.5px}
 .mode-duo .restore{width:100%}
 .duoBoard,.crossBox{margin-top:18px;border-top:1px solid #e3e5dc;padding-top:14px}
 .duoBoard:empty,.crossBox:empty{display:none}
 .duoWrap{container-type:inline-size;margin-top:8px}
-.duo{width:100%;border-collapse:collapse;table-layout:fixed;text-align:center;font-size:clamp(12px,3.55cqw,18px);line-height:1.4;letter-spacing:-.05em;background:#fff}
+.duo{width:100%;border-collapse:collapse;table-layout:fixed;text-align:center;font-size:clamp(12px,3.55cqw,18px);font-weight:500;color:#1d332c;line-height:1.4;letter-spacing:-.05em;background:#fff}
 .duo td,.duo th{padding:4px 1px;border-bottom:1px solid #e6ebe5;overflow-wrap:anywhere;word-break:keep-all;vertical-align:middle}
 .duo .sep{border-left:2px solid #c8d6cd}
 .duo .dn th{font:700 1.12em var(--serif);padding:6px 2px;background:#f5f7f2}
@@ -219,8 +221,8 @@ summary{cursor:pointer}
 .duo .sqrow td{border:0;padding:2px 1px}
 .dq{position:relative;display:grid;place-items:center;width:86%;max-width:72px;aspect-ratio:1;margin:auto;border-radius:clamp(6px,1.8cqw,12px);font:600 clamp(22px,6.4cqw,46px)/1 "Noto Sans CJK KR","Malgun Gothic",sans-serif;letter-spacing:0;border:1px solid rgba(28,49,43,.08)}
 .dq .tfs{top:-5px;right:-5px}.dq .tf{width:clamp(15px,4cqw,24px);height:clamp(15px,4cqw,24px);font-size:clamp(9px,2.6cqw,14px)}
-.duo .roots td{font-size:.95em;letter-spacing:0}
-.duo .sg td{color:#335c80;font-size:.86em;font-weight:600;vertical-align:top}
+.duo .roots td{font-size:1em;font-weight:700;letter-spacing:0}
+.duo .sg td{color:#1f4f7a;font-size:.88em;font-weight:700;vertical-align:top}
 .duo .ohrow td{padding:6px 4px}
 .duo .oh{height:22px}.duo .oe{font-size:11.5px;min-width:26px}
 .pairbar{display:flex;justify-content:center}
@@ -250,7 +252,7 @@ dialog .row>button{font-size:24px;line-height:1}
 .favcard{border:1px solid #ece3c9;background:#fffcf3;border-radius:12px;padding:10px 12px;margin:8px 0}
 .favtop{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.favtop b{font:700 17px var(--serif)}.favtop span{font-size:13px}.favtop small{font-size:13px}
 .favp{display:flex;gap:6px;margin:6px 0;font:700 19px var(--serif)}
-.favp span{flex:1;text-align:center;background:#fff;border:1px solid #eee5cc;border-radius:8px;padding:2px 0}
+.favp>span{flex:1;text-align:center;background:#fff;border:1px solid #eee5cc;border-radius:8px;padding:2px 0}
 .favp small{display:block;font:500 11px var(--sans);color:var(--faint)}
 .favmemo{text-align:left!important;font-size:14px!important;padding:8px 10px!important}
 .favbtns{display:flex;gap:6px;margin-top:8px}
