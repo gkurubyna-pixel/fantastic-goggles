@@ -95,7 +95,8 @@
 .person+.person{margin-top:0}
 .mode-duo .person .ptitle{display:inline}
 .ptitle{display:none}
-.namerow{display:flex;align-items:center;gap:10px;margin:14px 0 4px}
+.namerow{display:flex;align-items:center;gap:10px;margin:10px 0 4px}
+.histrow{display:flex;gap:6px;margin-top:12px}.histrow select{flex:1;min-width:0;text-align:left!important;font-size:14px!important;padding:9px 8px!important;background:#f1f4ed!important}.histrow input{width:34%!important;text-align:left!important;font-size:14px!important;padding:9px 8px!important}
 .namerow input{flex:1;text-align:left!important;padding:10px 12px!important}
 .seg{display:flex;background:#efefe9;padding:3px;border-radius:10px;gap:2px}
 .seg button{padding:7px 18px;border-radius:8px;color:#71786f;font-size:15px}
@@ -209,6 +210,20 @@ body.locked #shell{display:none}body:not(.locked) .gate{display:none}
 .mode-duo .luckbox .jump,.mode-duo .luckbox .nav button{font-size:10.5px;padding:3px 5px}
 .mode-duo .luckbox .annual{margin:8px 0 6px;padding-top:10px}
 .mode-duo .luckbox>small{font-size:10px}
+
+.rel{width:100%;border-collapse:collapse;margin:14px 0 4px;font-size:calc(clamp(13px,3.6cqw,16px) + 1pt);background:white;table-layout:fixed}
+.rel caption{text-align:left;font-weight:700;font-size:1.05em;margin-bottom:6px;color:#1f5444}
+.rel caption small{font-weight:400;color:#69786f;margin-left:6px;font-size:.85em}
+.rel thead th{background:#edf2ed;font-size:.9em;padding:6px 4px;color:#415a50}
+.rel th,.rel td{border-bottom:1px solid #e3e8e2;padding:6px 5px;vertical-align:top;text-align:left;word-break:keep-all;overflow-wrap:anywhere}
+.rel thead th:nth-child(1),.rel tbody th{width:17%}.rel thead th:nth-child(2),.rel .rw{width:27%}
+.rel tbody th{color:#785b24;font-weight:700}
+.rel .rw b{font-size:1.15em;letter-spacing:.05em}
+.rel .rd{line-height:1.5}
+.relnote{font-size:12px;color:#6b7a72;margin:4px 0 0;line-height:1.5}
+.mode-duo .rel{font-size:4.4cqw;margin-top:8px}.mode-duo .rel th,.mode-duo .rel td{padding:4px 2px}
+.mode-duo .rel thead th:nth-child(1),.mode-duo .rel tbody th{width:19%}.mode-duo .rel thead th:nth-child(2),.mode-duo .rel .rw{width:28%}
+.mode-duo .relnote{font-size:9.5px}
 </style>
 
 <body class=locked>
@@ -316,7 +331,7 @@ $('gate').onsubmit=async e=>{
  try{
   const keep=$('keep').checked,j=await api({action:'login',pw,keep})
   token=j.token;tokenExp=j.expires;store.set('saju.tok',token,keep);store.set('saju.exp',String(tokenExp),keep)
-  unlock()
+  unlock();loadHistory()
  }catch(err){$('gateError').textContent=err.message}
  finally{$('pw').value='';btn.disabled=false;btn.textContent='로그인'}
 }
@@ -336,6 +351,7 @@ if(token&&apiUrl()&&tokenExp>Date.now())unlock();else forgetToken()
 const LOCS='<option value=0>한국 표준시 · 경도 보정 없음</option><option value=128.89>김해</option><option value=129.08>부산</option><option value=128.68>창원</option><option value=126.98>서울</option><option value=128.60>대구</option><option value=127.38>대전</option><option value=126.85>광주</option><option value=126.53>제주</option><option value=-1>동경 직접 입력</option>'
 function personForm(i){const k=x=>'p'+i+'_'+x;return `<div class="person p${i}" id=${k('form')}>
 <div class=row><h2><span class=ptitle>${i?'둘째 사람':'첫째 사람'} · </span>출생 정보</h2><small>1921 – 2040년</small></div>
+<div class=histrow><select id=${k('hist')} aria-label="이전에 본 사주 불러오기"><option value="">이전에 본 사주 불러오기</option></select><input id=${k('hfind')} type=search placeholder="이름 검색" aria-label="이전 사주 이름 검색" autocomplete=off></div>
 <div class=namerow><label class=label for=${k('name')}>이름</label><input id=${k('name')} aria-label=이름 maxlength=20 placeholder="이름 입력" autocomplete=off></div>
 <div class="row sexrow"><span class=label>성별 <small>대운 방향</small></span><div class="seg" id=${k('sex')} role=group aria-label=성별><button type=button data-sex=0>남자</button><button type=button data-sex=1>여자</button></div></div>
 <div class=tabs id=${k('cal')}><button type=button data-cal=0>양력</button><button type=button data-cal=1>음력</button></div>
@@ -360,7 +376,9 @@ const P=[0,1].map(i=>{
  const p={i,q,st:{lunar:false,sex:i,clip:'',ok:false,record:null,name:''}}
  const setSex=v=>{p.st.sex=v;for(const b of q('sex').children)b.classList.toggle('on',+b.dataset.sex===v),b.setAttribute('aria-pressed',+b.dataset.sex===v)}
  const setCal=l=>{p.st.lunar=l;q('leapbox').hidden=!l;for(const b of q('cal').children){let on=(b.dataset.cal==='1')===l;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}}
- p.setSex=setSex
+ p.setSex=setSex;p.setCal=setCal
+ q('hist').onchange=()=>{const r=pastList[+q('hist').value];q('hist').value='';if(r)applyRecord(p,r)}
+ q('hfind').oninput=()=>fillHistory(p)
  q('sex').onclick=e=>{let b=e.target.closest('button');if(b&&+b.dataset.sex!==p.st.sex){setSex(+b.dataset.sex);pending(p)}}
  q('cal').onclick=e=>{let b=e.target.closest('button');if(b&&(b.dataset.cal==='1')!==p.st.lunar){setCal(b.dataset.cal==='1');pending(p)}}
  q('unknown').onchange=()=>{q('hour').disabled=q('minute').disabled=q('unknown').checked}
@@ -377,6 +395,39 @@ function pending(p){
  if(!p.st.ok)return
  for(const id of ['later','earlier','restore'])p.q(id).disabled=true
  p.q('stepError').textContent='바뀐 입력을 적용하려면 원국 만들기를 누르세요.'
+}
+
+/* ---------- 이전에 본 사주 ---------- */
+let pastList=[]
+function fillHistory(p){
+ const sel=p.q('hist'),f=p.q('hfind').value.trim()
+ const items=pastList.map((r,i)=>[r,i]).filter(([r])=>!f||r.name.includes(f))
+ sel.innerHTML='<option value="">이전에 본 사주 불러오기 ('+(f?items.length+'/':'')+pastList.length+'건)</option>'
+  +items.map(([r,i])=>'<option value="'+i+'">'+esc(r.name)+' · '+(r.sex||'').slice(0,1)+' · '+esc(r.input.replace(/^양력 /,''))+' · '+esc(r.dayP)+'일주</option>').join('')
+ p.q('hfind').hidden=pastList.length<12
+}
+function setHistory(list){if(Array.isArray(list)){pastList=list;P.forEach(fillHistory)}}
+async function loadHistory(){if(!token)return;try{setHistory((await api({action:'list'})).list)}catch{}}
+/** 기록 하나를 입력칸에 채운다. 예전 줄(입력값 열 없음)은 입력 문구를 읽어 채운다 */
+function applyRecord(p,r){
+ const q=p.q;let raw=null
+ try{raw=JSON.parse(r.raw||'')}catch{}
+ if(!raw){
+  const m=/^(양력|음력)(\(윤달\))?\s*(\d{4})\.(\d{2})\.(\d{2})\s+(시간 모름|(\d{2}):(\d{2}))/.exec(r.input||'')
+  if(!m){alert('이 기록은 입력값을 읽을 수 없습니다.');return}
+  raw={sex:r.sex==='여자'?1:0,lunar:m[1]==='음력',leap:!!m[2],y:+m[3],m:+m[4],d:+m[5],unknown:m[6]==='시간 모름',h:m[7]??'',mi:m[8]??'',loc:'0',lon:''}
+  for(const o of q('loc').options)if(+o.value>0&&(r.place||'').startsWith(o.text))raw.loc=o.value
+  const lm=/동경 ([\d.]+)°/.exec(r.place||'');if(raw.loc==='0'&&lm){raw.loc='-1';raw.lon=lm[1]}
+ }
+ q('name').value=r.name;p.setSex(+raw.sex);p.setCal(!!raw.lunar);q('leap').checked=!!raw.leap
+ q('year').value=raw.y;q('month').value=pad(raw.m);q('day').value=pad(raw.d)
+ q('unknown').checked=!!raw.unknown;q('hour').disabled=q('minute').disabled=!!raw.unknown
+ q('hour').value=raw.unknown?'':pad(raw.h);q('minute').value=raw.unknown?'':pad(raw.mi)
+ q('loc').value=[...q('loc').options].some(o=>o.value===String(raw.loc))?String(raw.loc):'0'
+ q('lon').value=raw.lon||'';q('lon').hidden=q('loc').value!=='-1'
+ q('error').textContent='';pending(p)
+ if(mode==='solo')$('form').requestSubmit()   // 혼자 보기는 바로 원국을 만든다
+ else q('error').textContent='불러왔습니다. 두 사람 입력을 확인한 뒤 원국 만들기를 누르세요.'
 }
 
 /** 결과 화면을 빈 상태로 되돌린다 (이전 사람의 결과가 남지 않게) */
@@ -482,7 +533,8 @@ function run(p,step=0,check=false){
  q('stepError').textContent=''
  for(const id of ['png1','png2','copy'])q(id).disabled=false
  st.ok=true
- return {name,sex:SEX[st.sex],input:inputText,solar:solarText,lunar:lunarText,place:placeText,settings:settingText,
+ const raw=JSON.stringify({sex:st.sex,lunar,leap:q('leap').checked,y,m,d,unknown,h:unknown?'':h,mi:unknown?'':mi,loc:q('loc').value,lon:q('lon').value})
+ return {raw,name,sex:SEX[st.sex],input:inputText,solar:solarText,lunar:lunarText,place:placeText,settings:settingText,
   hourP:pair(pillars[0]),dayP:pair(pillars[1]),monthP:pair(pillars[2]),yearP:pair(pillars[3]),ohaeng,daeun:luck.intro,daeunList:luck.list,warn:warn.join(' / '),text:st.clip}
 }
 
@@ -565,19 +617,78 @@ const E={
     +' / 12신살 '+sal.join('·')+(voidTag?' / ['+voidTag+']공망':'')
     +' / 귀인·신살 '+(E.signs(A.ds,p.a,p.z,A.noble).join('·')||'없음'))
   }
-  const rel=[]
-  for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){
-   const a=P[i],b=P[j];if(!a||!b)continue
-   const h=E.heaven(a.a,b.a),z=E.branch(a.z,b.z)
-   if(h.length)rel.push(E.LABEL[i][0]+'간'+han[0][a.a]+'-'+E.LABEL[j][0]+'간'+han[0][b.a]+' '+h.join(','))
-   if(z.length)rel.push(E.LABEL[i][0]+'지'+han[1][a.z]+'-'+E.LABEL[j][0]+'지'+han[1][b.z]+' '+z.join(','))
-  }
-  L.push('형충회합: '+(rel.join(' / ')||'없음'))
+  const R=E.relations(P)
+  L.push('[간지의 작용]'+(R.length?'':' 없음'))
+  for(const r of R)L.push('  '+r.k+' '+r.w+' '+r.c+': '+r.d)
   L.push('공망: 年 '+A.vy+' · 日 '+A.vd+' / 천을귀인 '+A.noble+' / 월령 '+A.ruler)
   L.push('오행(천간·지지 대표 오행): '+A.counts.map((v,j)=>'木火土金水'[j]+v).join(' '))
   return L.join('\n')
  }
 }
+
+/* ---------- 간지의 작용 (나무위키 '사주팔자' 5.4 표 기준) ---------- */
+const REL={
+ ORDER:['천간합','천간충','삼합','방합','육합','충','형','파','해','원진','귀문','우합'],
+ HAPEL:[['土','토'],['金','금'],['水','수'],['木','목'],['火','화']],          // 甲己 乙庚 丙辛 丁壬 戊癸 (작은 천간 기준)
+ SAN:[[2,6,10,'火','화'],[8,0,4,'水','수'],[5,9,1,'金','금'],[11,3,7,'木','목']],   // 생지·왕지·고지
+ BANG:[[2,3,4,'木','목'],[5,6,7,'火','화'],[8,9,10,'金','금'],[11,0,1,'水','수']],
+ SAMHYUNG:[[2,5,8,'무은지형(寅巳申)'],[1,10,7,'지세지형(丑戌未)']],
+ YUKHAP:{'0,1':'土(토)','2,11':'木(목)','3,10':'火(화)','4,9':'金(금)','5,8':'水(수)','6,7':''},
+ CHUNG:{0:['양(+)',3],3:['음(-)',2],2:['양(+)',2],5:['음(-)',2],4:['양(+)',1],1:['음(-)',1]},
+ HYUNG:{'2,5':'무은지형','5,8':'무은지형','2,8':'무은지형','1,10':'지세지형','7,10':'지세지형','1,7':'지세지형','0,3':'무례지형'},
+ PA:['0,9','3,6','2,11','5,8','1,4','7,10'],
+ HAE:['0,7','1,6','2,5','3,4','8,11','9,10'],
+ WONJIN:['0,7','1,6','2,9','3,8','4,11','5,10'],
+ GWIMUN:{'0,9':'동자귀문','1,6':'객사귀문','2,7':'노인귀문','3,8':'장군귀문','4,11':'처녀귀문','5,10':'도사귀문'},
+ UHAP:['1,2','4,5','7,8','10,11'],
+ SELF:[4,6,9,11]   // 辰午酉亥 자형
+}
+/** 원국 네 기둥의 간지 작용을 [{k:작용, w:위치, c:글자, d:내용}] 목록으로 */
+E.relations=function(P){
+ const S=han[0],B=han[1],ps=P.filter(Boolean),rows=[]
+ const pos=(p,t)=>'시일월연'[p.j]+t
+ const key=(x,y)=>[x,y].sort((a,b)=>a-b).join(',')
+ const has=z=>ps.filter(p=>p.z===z)
+ const where=zs=>zs.map(z=>has(z).map(p=>pos(p,'지')).join('·')).join(' ')
+ // 천간
+ for(let i=0;i<ps.length;i++)for(let j=i+1;j<ps.length;j++){
+  const a=ps[i],b=ps[j],w=pos(a,'간')+'–'+pos(b,'간'),c=S[a.a]+S[b.a]
+  if(Math.abs(a.a-b.a)===5){const lo=Math.min(a.a,b.a)%5,[h,k]=REL.HAPEL[lo];rows.push({k:'천간합',w,c,d:S[lo]+S[lo+5]+' 합 → '+h+'('+k+') · 보통 합거(묶임)로 보고, 합화 여부는 학파마다 다름'})}
+  const ci=['06','17','28','39'].indexOf([a.a,b.a].sort((x,y)=>x-y).join(''))
+  if(ci>=0)rows.push({k:'천간충',w,c,d:(ci%2?'음(-)':'양(+)')+' 충 · 주로 충을 받는 천간이 다침'})
+ }
+ // 세 글자가 모두 있는 완성형
+ const full=new Set()
+ REL.SAN.forEach((g,i)=>{const t=g.slice(0,3);if(t.every(z=>has(z).length)){full.add('san'+i);rows.push({k:'삼합',w:where(t),c:t.map(z=>B[z]).join(''),d:'삼합 완성 → '+g[3]+'국('+g[4]+'국)'})}})
+ REL.BANG.forEach((g,i)=>{const t=g.slice(0,3);if(t.every(z=>has(z).length)){full.add('bang'+i);rows.push({k:'방합',w:where(t),c:t.map(z=>B[z]).join(''),d:'방합 완성 → '+g[3]+'방('+g[4]+' 계절 기운)'})}})
+ REL.SAMHYUNG.forEach((g,i)=>{const t=g.slice(0,3);if(t.every(z=>has(z).length)){full.add('hyung'+i);rows.push({k:'형',w:where(t),c:t.map(z=>B[z]).join(''),d:'삼형 완성 · '+g[3]})}})
+ // 두 글자 관계
+ const pairRows=[]
+ for(let i=0;i<ps.length;i++)for(let j=i+1;j<ps.length;j++){
+  const a=ps[i],b=ps[j],x=a.z,y=b.z,k=key(x,y),w=pos(a,'지')+'–'+pos(b,'지'),c=B[x]+B[y],add=(kind,d)=>pairRows.push({k:kind,w,c,d,pair:k})
+  if(x===y){if(REL.SELF.includes(x))add('형','자형 · 같은 글자 '+B[x]+'끼리');continue}
+  REL.SAN.forEach((g,gi)=>{const t=g.slice(0,3);if(t.includes(x)&&t.includes(y)&&!full.has('san'+gi))add('삼합','반합 · '+g[3]+'('+g[4]+') 기운 · '+(x===t[1]||y===t[1]?'왕지 '+B[t[1]]+' 포함':'왕지 없는 외곽 반합(약함, 일부 학파만 인정)'))})
+  REL.BANG.forEach((g,gi)=>{const t=g.slice(0,3);if(t.includes(x)&&t.includes(y)&&!full.has('bang'+gi))add('방합','두 글자 방합 · '+g[3]+'('+g[4]+') 방향 · '+(x===t[1]||y===t[1]?'왕지 '+B[t[1]]+' 포함':'왕지 없음(약함)'))})
+  if(k in REL.YUKHAP)add('육합',REL.YUKHAP[k]?'합 → '+REL.YUKHAP[k]:'합 · 오미합은 합화가 잘 되지 않음(일부는 火로 봄)')
+  if(Math.abs(x-y)===6){const [yy,pw]=REL.CHUNG[Math.min(x,y)];add('충',yy+' 충 · 위력 '+pw+' (子午 3 > 卯酉·寅申·巳亥 2 > 辰戌·丑未 1)')}
+  if(k in REL.HYUNG){const g=REL.HYUNG[k],gi=g==='무은지형'?0:g==='지세지형'?1:-1;if(gi<0||!full.has('hyung'+gi))add('형',g+(g==='무례지형'?'(子卯)':' · 두 글자'))}
+  if(REL.PA.includes(k))add('파','파 · 지장간 안에서 깨지는 작용, 단독으로는 약함')
+  if(REL.HAE.includes(k))add('해','육해')
+  if(REL.WONJIN.includes(k))add('원진',B[Math.min(x,y)]+B[Math.max(x,y)]+'원진')
+  if(k in REL.GWIMUN)add('귀문',REL.GWIMUN[k]+'(귀문관살)')
+  if(REL.UHAP.includes(k))add('우합','우합 · 참고용(해석에는 보통 쓰지 않음)')
+ }
+ // 같은 쌍에 겹친 작용 표시
+ for(const r of pairRows){const others=[...new Set(pairRows.filter(o=>o.pair===r.pair&&o.w===r.w&&o.k!==r.k&&o.k!=='우합').map(o=>o.k))];if(others.length&&r.k!=='우합')r.d+=' · 같은 쌍: '+others.join('·')}
+ rows.push(...pairRows)
+ return rows.sort((a,b)=>REL.ORDER.indexOf(a.k)-REL.ORDER.indexOf(b.k))
+}
+function relTable(P){
+ const rows=E.relations(P)
+ const body=rows.length?rows.map(r=>'<tr><th>'+r.k+'</th><td class=rw>'+r.w+'<br><b>'+r.c+'</b></td><td class=rd>'+r.d+'</td></tr>').join(''):'<tr><td colspan=3>원국 안에 해당하는 작용이 없습니다.</td></tr>'
+ return '<table class="rel f3"><caption>간지의 작용 <small>원국 네 기둥 사이</small></caption><thead><tr><th>작용</th><th>위치·글자</th><th>내용</th></tr></thead><tbody>'+body+'</tbody></table><p class="relnote f3">기준: 나무위키 「사주팔자」 5.4 간지의 작용 표. 삼합·방합은 세 글자가 다 있으면 완성, 두 글자면 반합으로 표시합니다. 학파에 따라 해석이 다릅니다.</p>'
+}
+
 const engineOpt=()=>({gengChou:$('noble').value==='1',salMode:$('sal').value})
 
 /* ---------- 원국 표 그리기 ---------- */
@@ -603,7 +714,7 @@ function drawChart(box,A){
  html+='<tr class=switchrow><td colspan=4><div class=switches>'+['십성','신살','12운성','형충회합'].map((name,j)=>'<label><input type=checkbox data-flag="'+j+'" '+(viewFlags[j]?'checked':'')+'>'+name+'</label>').join('')+'</div></td></tr>'
  html+=row(p=>{let v=(A.vy.includes(B[p.z])?'年':'')+(A.vd.includes(B[p.z])?'日':'');return v?'['+v+']공망':empty},'f1 clean')
  html+=row(p=>[A.sal(p.z,p.j),A.sal(p.z,4+A.db),P[0]?A.sal(p.z,4+P[0].z):empty].join('<br>'),'clean f1')
- html+=row(p=>E.signs(A.ds,p.a,p.z,A.noble).join('<br>')||empty,'blue clean f1')+'</tbody></table>'
+ html+=row(p=>E.signs(A.ds,p.a,p.z,A.noble).join('<br>')||empty,'blue clean f1')+'</tbody></table>'+relTable(P)
  box.innerHTML=html
  box.onchange=e=>{if(!e.target.dataset.flag)return;viewFlags[Number(e.target.dataset.flag)]=e.target.checked;applyFlags()}
  applyFlags()
@@ -704,7 +815,7 @@ $('form').onsubmit=async e=>{
  const device=(navigator.userAgent.match(/iPhone|iPad|Android|Macintosh|Windows|Linux/)||['기타'])[0]
  const rows=recs.map(r=>({...r,mode:mode==='duo'?'궁합':'혼자',pair:gid,device}))
  const s=$('logStatus');s.classList.remove('bad');s.textContent='구글 시트에 기록하는 중…'
- try{await api({action:'log',rows});s.textContent='시트에 기록함 · '+pad(now.getHours())+':'+pad(now.getMinutes())+(gid?' · 궁합번호 '+gid:'')}
+ try{const j=await api({action:'log',rows});setHistory(j.list);s.textContent=(j.removed?'같은 사주 예전 기록 '+j.removed+'건 정리 · ':'')+'시트에 기록함 · '+pad(now.getHours())+':'+pad(now.getMinutes())+(gid?' · 궁합번호 '+gid:'')}
  catch(err){s.classList.add('bad');s.textContent='기록하지 못했습니다: '+err.message+' (결과 화면은 그대로 볼 수 있습니다)'}
 }
 
@@ -754,6 +865,7 @@ $('pairPng').onclick=()=>{
  if(!P[0].st.ok||!P[1].st.ok){alert('두 사람의 원국을 먼저 만드세요.');return}
  exportPng(stage=>{const g=document.createElement('div');g.className='pairgrid';g.append(cleanClone(P[0].q('output')),cleanClone(P[1].q('output')));stage.append(head(),g)},1060,P[0].st.name+'_'+P[1].st.name+'_궁합원국')
 }
+loadHistory()
 </script>
 
 </html>
