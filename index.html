@@ -139,6 +139,8 @@ header nav{display:flex;gap:14px;align-items:center}
 .gate label{display:block;margin:16px 0 6px}
 .gate input[type=password],.gate input[type=url]{text-align:left}
 .gate .keep{display:flex;margin-top:12px;font-weight:500}
+.linkbtn{font-size:13px;color:#4f665c;text-decoration:underline;margin-top:8px}
+.apinote{font-size:13px;color:#a54230;margin:8px 0 0}.apinote:empty{display:none}
 body.locked #shell{display:none}body:not(.locked) .gate{display:none}
 /* 이미지 */
 #busy{position:fixed;inset:0;z-index:60;background:#f6f5ef;display:grid;place-items:center;font-size:17px;font-weight:600;color:#214f43}
@@ -212,6 +214,7 @@ body.locked #shell{display:none}body:not(.locked) .gate{display:none}
 <body class=locked>
 <section class=gate><form id=gate novalidate autocomplete=off><h1><em>曆</em>절기 만세력</h1><p class=sub>조회한 사주는 연결된 구글 시트에 기록됩니다.</p>
 <div id=apiRow><label for=api>웹 앱 주소 <small>Apps Script 배포 URL · 처음 한 번만</small></label><input id=api type=url placeholder="https://script.google.com/macros/s/…/exec"></div>
+<button type=button id=apiEdit class=linkbtn hidden>서버 주소 바꾸기</button><p id=apiNote class=apinote></p>
 <label for=pw>비밀번호</label><input id=pw type=password autocomplete=current-password>
 <label class=keep><input type=checkbox id=keep>이 기기에서 로그인 유지</label>
 <div class=error id=gateError role=alert></div>
@@ -264,7 +267,7 @@ const [months,terms,zones,delta]=[[[-316, 1920, 1], [-287, 1920, 2], [-257, 1920
 </script>
 <script>
 /* ===== 설정: Apps Script 웹 앱 주소를 여기에 넣으면 로그인 화면에서 주소 칸이 사라집니다 ===== */
-const API_URL=''
+const API_URL='https://script.google.com/macros/s/AKfycbxhyDLDrZFf8g-9VQiI7hW6b8m8pZoIBVK9QsxVSkk00VNTHsN3xP_xz3zqjKx8TN6n8Q/exec'
 
 const $=id=>document.getElementById(id),pad=x=>String(x).padStart(2,'0'),base=Date.UTC(1921,0,1),mod=(x,n)=>(x%n+n)%n
 const names='소한 입춘 경칩 청명 입하 망종 소서 입추 백로 한로 입동 대설'.split(' '),kinds=['wood','fire','earth','metal','water'],han=['甲乙丙丁戊己庚辛壬癸','子丑寅卯辰巳午未申酉戌亥'],kor=['갑을병정무기경신임계','자축인묘진사오미신유술해'],elem='목화토금수'
@@ -297,7 +300,14 @@ function forgetToken(){store.del('saju.tok');store.del('saju.exp');token='';toke
 // 토큰 만료 등으로 다시 로그인해야 할 때: 작업 중인 화면은 유지하고 로그인 창만 띄운다
 function lock(msg){document.body.classList.add('locked');forgetToken();$('gateError').textContent=msg||''}
 function unlock(){document.body.classList.remove('locked')}
-$('apiRow').hidden=!!API_URL;$('api').value=store.get('saju.api')||''
+// 주소가 저장돼 있으면 주소 칸을 숨기고, 바꿀 때만 연다
+const canStore=(()=>{try{localStorage.setItem('saju.t','1');localStorage.removeItem('saju.t');return true}catch{return false}})()
+const savedApi=store.get('saju.api')||''
+$('api').value=savedApi
+$('apiRow').hidden=!!API_URL||!!savedApi
+$('apiEdit').hidden=!!API_URL||!savedApi
+$('apiEdit').onclick=()=>{$('apiRow').hidden=false;$('apiEdit').hidden=true;$('api').focus()}
+if(!API_URL&&!canStore)$('apiNote').textContent='지금 연 방식에서는 주소를 기억할 수 없습니다. 웹 주소(GitHub Pages 등)로 열거나, HTML 맨 위 API_URL에 주소를 넣어 두세요.'
 $('gate').onsubmit=async e=>{
  e.preventDefault();$('gateError').textContent=''
  if(!API_URL){let u=$('api').value.trim();if(!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(u)){$('gateError').textContent='웹 앱 주소는 https://script.google.com/macros/s/…/exec 형식입니다.';return}store.set('saju.api',u,true)}
