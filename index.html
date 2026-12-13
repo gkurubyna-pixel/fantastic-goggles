@@ -75,13 +75,13 @@ summary{cursor:pointer}
 
 /* 결과 카드 */
 #results{display:grid;gap:18px;min-width:0}
-.mode-solo .p1,.mode-solo .pairbar,.mode-solo .duoBoard,.mode-solo .crossBox,.mode-solo .amDuo{display:none!important}
+.mode-solo .p1,.mode-solo .pairbar,.mode-solo .duoBoard,.mode-solo .crossBox,.mode-solo .amDuo,.mode-solo .strDuo,.mode-solo .cmpBox{display:none!important}
 .res{min-width:0;padding:20px}
 .reshead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .acts{display:flex;gap:6px;flex-wrap:wrap}
 .mini{border:1px solid #d9e0d8;border-radius:8px;padding:6px 10px;font-size:13px;background:#fffefa;color:#2f4a41;white-space:nowrap}
 .mini:disabled{opacity:.4;cursor:default}
-.mini.fav{color:#8a5a00;border-color:#ead9ad}.mini.fav.on{background:#fbf1d6;font-weight:700}
+.mini.fav{color:#8a5a00;border-color:#ead9ad}.mini.ai{color:#3b3f8f;border-color:#cfd2ee}.mini.fav.on{background:#fbf1d6;font-weight:700}
 .hourbar{display:flex;align-items:center;gap:12px;background:#f0f5f0;border-radius:12px;padding:8px 10px 8px 8px}
 .steppers{display:grid;gap:4px}
 .hourbar button{display:flex;align-items:center;justify-content:center;gap:5px;min-height:38px;background:#fff;border:1px solid #cfddd4;border-radius:8px;color:#1d5745;font-size:14px;font-weight:600;padding:4px 10px;touch-action:manipulation}
@@ -137,7 +137,7 @@ summary{cursor:pointer}
 
 /* 대운·세운 */
 .luckbox{container-type:inline-size;margin-top:20px;border-top:1px solid #e3e5dc;padding-top:16px}
-.luckbox:empty,.relbox:empty,.ambox:empty,.amDuo:empty{display:none}
+.luckbox:empty,.relbox:empty,.ambox:empty,.amDuo:empty,.strbox:empty,.strDuo:empty,.cmpBox:empty{display:none}
 .luckbox .row{flex-wrap:wrap}
 .luckbox h2{display:flex;align-items:center;gap:8px}
 .tag{font:600 12.5px var(--sans);color:#286350;background:#e4f0e7;padding:3px 10px;border-radius:14px;white-space:nowrap}
@@ -212,13 +212,15 @@ summary{cursor:pointer}
 .mode-duo .output{grid-row:2;min-width:0}
 .mode-duo .hourwrap{grid-row:3;margin-top:8px}
 .mode-duo .duoBoard{grid-row:4;grid-column:1/-1}
-.mode-duo .luckbox{grid-row:5;min-width:0}
-.mode-duo .res.p0 .relbox{grid-row:7;grid-column:1/-1}
-.mode-duo .res.p1 .relbox{grid-row:8;grid-column:1/-1}
-.mode-duo .crossBox{grid-row:6;grid-column:1/-1}
-.mode-duo .amDuo{grid-row:9;grid-column:1/-1}
-.mode-duo .ambox{display:none}
-.mode-duo .pairbar{grid-row:10;grid-column:1/-1;margin-top:16px}
+.mode-duo .cmpBox{grid-row:5;grid-column:1/-1}
+.mode-duo .luckbox{grid-row:6;min-width:0}
+.mode-duo .crossBox{grid-row:7;grid-column:1/-1}
+.mode-duo .res.p0 .relbox{grid-row:8;grid-column:1/-1}
+.mode-duo .res.p1 .relbox{grid-row:9;grid-column:1/-1}
+.mode-duo .amDuo{grid-row:10;grid-column:1/-1}
+.mode-duo .strDuo{grid-row:11;grid-column:1/-1}
+.mode-duo .ambox,.mode-duo .strbox{display:none}
+.mode-duo .pairbar{grid-row:12;grid-column:1/-1;margin-top:16px}
 .mode-duo .output .chart,.mode-duo .output .term{display:none}
 .mode-duo .reshead h2{font-size:16px;text-align:center}
 .mode-duo .acts{display:grid;grid-template-columns:1fr 1fr;gap:4px}
@@ -248,7 +250,7 @@ summary{cursor:pointer}
 .duo .sg td{color:#1f4f7a;font-size:.88em;font-weight:700;vertical-align:top}
 .duo .ohrow td{padding:6px 4px}
 .duo .oh{height:22px}.duo .oe{font-size:11.5px;min-width:26px}
-.pairbar{display:flex;justify-content:center}
+.pairbar{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
 .pairbar button{border:1px solid #c9d6cd;background:#fffefa;border-radius:10px;padding:10px 18px;font-weight:700;color:#1f5444}
 /* 궁합 대운: 반쪽 너비에 맞춘 크기 */
 .mode-duo .luckbox{margin-top:14px;padding-top:12px}
@@ -266,6 +268,56 @@ summary{cursor:pointer}
 .mode-duo .annual{flex-direction:column;align-items:stretch;gap:6px}
 .mode-duo .nav button{flex:1;font-size:12.5px;padding:5px 2px}
 .mode-duo .luckbox .hint{font-size:11.5px}
+
+/* 대운·세운 ↔ 원국 작용 */
+.strip .ldots{display:flex;justify-content:center;gap:3px;height:9px;margin-top:4px;font-style:normal;background:none;padding:0;border-radius:0}
+.strip .ldots i{width:8px;height:8px;border-radius:50%;display:block}
+.lrel{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:-4px 0 12px;font-size:13.5px}
+.lrt{font-weight:700;color:#2f4840;margin-right:2px;white-space:nowrap}
+.lchip{display:inline-flex;gap:5px;align-items:baseline;border:1.5px solid var(--c);border-radius:14px;padding:2px 9px;background:#fff;white-space:nowrap}
+.lchip b{color:var(--c);font-weight:800}
+.lnone{color:#5f6f67}
+.lleg{justify-content:flex-start;margin:-2px 0 6px}
+.mode-duo .lrel{font-size:12px;gap:4px}.mode-duo .lchip{padding:1px 6px;white-space:normal}
+/* 일간의 힘 */
+.strbox,.strDuo{margin-top:20px;border-top:2px dashed #e1e5de;padding-top:16px}
+.strone+.strone{margin-top:18px}
+.strgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.stritem{border:1px solid #e3e8e2;border-radius:12px;padding:9px 10px;background:#fff}
+.strh{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:15px}
+.strh .ok{color:#18613f}.strh .no{color:#9a3a2a}
+.stritem p{margin:6px 0 0;font-size:13.5px;line-height:1.55}
+.stritem small{color:#4f5f57;font-size:12.5px}.stritem small .sh{font-weight:800;color:#18613f}
+.strlean{font-size:15px;margin:10px 0 0}.strlean b{font-size:16px}
+/* 궁합 비교 */
+.cmpBox{margin-top:18px;border-top:1px solid #e3e5dc;padding-top:14px}
+.pcards{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pcard{border:1px solid #e3e8e2;border-radius:12px;padding:10px;background:#fff;text-align:center}
+.pwho{font:700 16px var(--serif)}.pwho small{display:block;font:500 12.5px var(--sans);color:#4f5f57}
+.parrow{font-size:13px;color:#3f5048;margin:4px 0}
+.pstar{font:800 22px var(--serif);color:#1d4774}
+.pstar em{display:block;font:700 11.5px var(--sans);font-style:normal;color:#8a5a00;background:#fbf1d6;border-radius:9px;padding:2px 8px;margin:4px auto 0;width:max-content}
+.ohcmp{display:grid;gap:4px;max-width:520px}
+.ohhead,.ohc{display:grid;grid-template-columns:26px 1fr 1fr;gap:6px;align-items:center}
+.ohhead b{font-size:13px;text-align:center}
+.ohc>span{font:800 17px var(--serif);text-align:center}
+.ohb{height:20px;background:#f3f4f1;border-radius:5px;overflow:hidden;display:flex}
+.ohb.r{justify-content:flex-start}
+.ohb i{display:grid;place-items:center;font:700 12px/1 var(--sans);font-style:normal;min-width:0}
+/* AI 프롬프트 */
+.aidlg{width:min(94%,640px)}
+.aiopts{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.aiopts select{width:auto;flex:1;min-width:130px;text-align:left;font-size:14px;padding:8px}
+.aiopts label{font-weight:500}
+#aiText{width:100%;height:46vh;border:1px solid #d6ddd5;border-radius:10px;padding:10px;font:13.5px/1.6 var(--sans);resize:vertical;background:#fbfcfa}
+.aifoot{display:flex;align-items:center;gap:10px;margin-top:8px}.aifoot .go{width:auto;flex:1;margin:0}
+/* 보관함 그룹 */
+.favfilter{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0}
+.favfilter button{border:1px solid #e1d6b5;border-radius:14px;padding:4px 10px;font-size:13px;background:#fff;color:#6b4e12}
+.favfilter button[aria-pressed=true]{background:#8a5a00;color:#fff;border-color:#8a5a00}
+.favg{font:700 11.5px var(--sans);font-style:normal;background:#f3e3c4;color:#7a4f0a;border-radius:9px;padding:2px 8px}
+.favin{display:grid;grid-template-columns:34% 1fr;gap:6px}
+.favgroup{text-align:left!important;font-size:14px!important;padding:8px 10px!important}
 
 /* 대화상자 */
 dialog{width:min(92%,520px);line-height:1.7;max-height:88vh}
@@ -308,7 +360,7 @@ body.locked #shell{display:none}body:not(.locked) .gate{display:none}
 .stage .strip{flex-wrap:wrap;overflow:visible;scroll-snap-type:none}
 .stage .strip button{flex:0 0 calc(20% - 5px)}
 .stage .strip button[aria-pressed=true]{box-shadow:none;border:2px solid #235b4a}
-.stage .luckbox,.stage .relbox,.stage .ambox,.stage .duoBoard,.stage .crossBox,.stage .amDuo{border-top:none}
+.stage .luckbox,.stage .relbox,.stage .ambox,.stage .strbox,.stage .duoBoard,.stage .crossBox,.stage .amDuo,.stage .strDuo,.stage .cmpBox{border-top:none}
 .stage .brand{font-size:12px;color:var(--faint);margin-top:14px;text-align:right}
 .stage .hint{display:none}
 .stage .reldetail summary{display:none}
@@ -333,6 +385,7 @@ body.locked #shell{display:none}body:not(.locked) .gate{display:none}
  .output .sub{font-size:13.5px}
  .term{font-size:13px;padding:9px 10px}
 }
+@media(max-width:560px){.strgrid{grid-template-columns:1fr}.pstar{font-size:19px}}
 @media(max-width:380px){header nav button.favopen{font-size:0}header nav button.favopen::before{content:'★';font-size:16px}}
 </style>
 
@@ -369,7 +422,7 @@ body.locked #shell{display:none}body:not(.locked) .gate{display:none}
 <button class=go>원국 만들기 <span>→</span></button>
 <div id=logStatus role=status></div>
 </form>
-<div id=results><div class=pairbar><button type=button id=pairPng>두 사람 원국 함께 PNG</button></div></div>
+<div id=results><div class=pairbar><button type=button id=pairPng>두 사람 원국 함께 PNG</button><button type=button id=pairAi>궁합 AI 프롬프트</button></div></div>
 </div>
 <footer>원국 만들기를 누르면 이름·출생 정보와 결과가 연결된 구글 시트에 기록됩니다.</footer></main></div>
 <dialog id=infoDlg><div class=row><h2>계산 기준</h2><button aria-label=닫기 onclick="this.closest('dialog').close()">×</button></div>
@@ -386,7 +439,11 @@ body.locked #shell{display:none}body:not(.locked) .gate{display:none}
 <p><b>로그인</b>은 비밀번호를 한 번 확인한 뒤 서버가 발급한 만료 토큰(12시간, 로그인 유지 시 30일)만 기기에 저장합니다. 로그아웃하면 토큰을 폐기하고 화면에 남은 입력과 결과를 모두 지웁니다.</p>
 <a href="https://astro.kasi.re.kr/kor/life/post/calendarData?year=2024" target=_blank rel=noopener>한국천문연구원 달력자료 ↗</a></dialog>
 <dialog id=favDlg class=favdlg><div class=row><h2>★ 보관함</h2><button type=button aria-label=닫기 onclick="this.closest('dialog').close()">×</button></div>
-<p class=hint2>따로 관리하는 사주입니다. 사주기록의 중복 정리와 상관없이 남습니다. 메모는 칸을 벗어나면 저장됩니다.</p><div id=favList></div></dialog>
+<p class=hint2>따로 관리하는 사주입니다. 사주기록의 중복 정리와 상관없이 남습니다. 그룹·메모는 칸을 벗어나면 저장됩니다.</p><div id=favFilter class=favfilter></div><datalist id=favGroupList></datalist><div id=favList></div></dialog>
+<dialog id=aiDlg class=aidlg><div class=row><h2>AI 입력 프롬프트</h2><button type=button aria-label=닫기 onclick="this.closest('dialog').close()">×</button></div>
+<p class=hint2>아래 글을 복사해 Claude·ChatGPT·로컬 AI에 그대로 붙여 넣으세요. 화면에서 고른 대운·세운도 함께 들어갑니다.</p>
+<div class=aiopts><select id=aiKind aria-label="풀이 종류"><option value=whole>원국 종합 풀이</option><option value=luck>대운·올해 운 흐름</option><option value=pair>궁합</option></select><select id=aiLen aria-label=길이><option value=mid>보통 길이</option><option value=short>짧게 요약</option><option value=long>자세히</option></select><label><input type=checkbox id=aiSchool checked>학파별 견해 나눠 설명</label></div>
+<textarea id=aiText readonly></textarea><div class=aifoot><small id=aiCount></small><button type=button id=aiCopy class=go>프롬프트 복사</button></div></dialog>
 <dialog id=imgDlg class=imgdlg><div class=row><h2>이미지 저장</h2><button type=button aria-label=닫기 onclick="this.closest('dialog').close()">×</button></div>
 <p class=hint id=imgName></p><img id=imgOut alt="저장할 이미지"><p class=hint>휴대폰에서는 이미지를 길게 눌러 사진에 저장할 수도 있습니다.</p>
 <div class=btns><button type=button class=dl id=dl>PNG 다운로드</button><button type=button class=sh id=share hidden>공유 · 사진 저장</button></div></dialog>
@@ -477,16 +534,17 @@ function personForm(i){const k=x=>'p'+i+'_'+x;return `<div class="person p${i}" 
 <label for=${k('loc')}>출생지 · 시간 보정</label><div class=place><select id=${k('loc')}>${LOCS}</select><input id=${k('lon')} hidden aria-label=동경 placeholder="동경 124~132°" inputmode=decimal></div>
 <div class=error id=${k('error')} role=alert></div></div>`}
 function personResult(i){const k=x=>'p'+i+'_'+x;return `<article class="res p${i}" id=${k('res')}>
-<div class=reshead><h2 id=${k('title')}>사주 원국</h2><div class=acts><button type=button class="mini fav" id=${k('fav')} disabled aria-pressed=false>☆ 보관</button><button type=button class=mini id=${k('png1')} disabled>원국 PNG</button><button type=button class=mini id=${k('png2')} disabled>대운 PNG</button><button type=button class=mini id=${k('copy')} disabled>결과 복사</button></div></div>
+<div class=reshead><h2 id=${k('title')}>사주 원국</h2><div class=acts><button type=button class="mini fav" id=${k('fav')} disabled aria-pressed=false>☆ 보관</button><button type=button class=mini id=${k('png1')} disabled>원국 PNG</button><button type=button class=mini id=${k('png2')} disabled>대운 PNG</button><button type=button class=mini id=${k('copy')} disabled>결과 복사</button><button type=button class="mini ai" id=${k('ai')} disabled>AI 프롬프트</button></div></div>
 <div class=hourwrap><div class=hourbar role=group aria-label="시주 조정"><div class=steppers><button id=${k('later')} type=button disabled aria-label="다음 시주, 2시간 증가">▲ <span>+2시간</span></button><button id=${k('earlier')} type=button disabled aria-label="이전 시주, 2시간 감소">▼ <span>−2시간</span></button></div>
 <div class=hourread aria-live=polite><b id=${k('hourName')}></b><span id=${k('hourTime')}></span></div><button id=${k('restore')} class=restore type=button disabled>원래 시간</button></div>
 <div class=stepError id=${k('stepError')} role=alert></div></div>
 <div class=output id=${k('output')} aria-live=polite><p class=empty>출생 정보를 넣고<br>원국 만들기를 누르세요.</p></div>
 <section class=luckbox id=${k('luck')}></section>
 <section class=relbox id=${k('rel')}></section>
-<section class=ambox id=${k('am')}></section></article>`}
+<section class=ambox id=${k('am')}></section>
+<section class=strbox id=${k('str')}></section></article>`}
 $('forms').innerHTML=personForm(0)+personForm(1)
-$('results').insertAdjacentHTML('afterbegin',personResult(0)+personResult(1)+'<section id=duoBoard class=duoBoard></section><section id=crossBox class=crossBox></section><section id=amDuo class=amDuo></section>')
+$('results').insertAdjacentHTML('afterbegin',personResult(0)+personResult(1)+'<section id=duoBoard class=duoBoard></section><section id=crossBox class=crossBox></section><section id=amDuo class=amDuo></section><section id=strDuo class=strDuo></section><section id=cmpBox class=cmpBox></section>')
 
 const P=[0,1].map(i=>{
  const q=k=>$('p'+i+'_'+k)
@@ -503,8 +561,9 @@ const P=[0,1].map(i=>{
  q('form').addEventListener('input',()=>pending(p));q('form').addEventListener('change',()=>pending(p))
  for(const [id,step] of [['later',1],['earlier',-1],['restore','reset']])q(id).onclick=()=>{try{run(p,step);renderDuo()}catch(err){q('stepError').textContent=err.message}}
  q('fav').onclick=()=>toggleFav(p)
+ q('ai').onclick=()=>openPrompt(p)
  q('copy').onclick=async()=>{const b=q('copy');try{await navigator.clipboard.writeText(p.st.clip);b.textContent='복사 완료';setTimeout(()=>b.textContent='결과 복사',1700)}catch{prompt('결과를 선택해 복사하세요.',p.st.clip)}}
- q('png1').onclick=()=>exportPng(stage=>stage.append(head(),cleanClone(q('output')),cleanClone(q('rel')),cleanClone(q('am'))),560,p.st.name+'_원국')
+ q('png1').onclick=()=>exportPng(stage=>stage.append(head(),cleanClone(q('output')),cleanClone(q('rel')),cleanClone(q('am')),cleanClone(q('str'))),560,p.st.name+'_원국')
  q('png2').onclick=()=>exportPng(stage=>stage.append(head(p),cleanClone(q('luck'))),660,p.st.name+'_대운')
  setSex(i);setCal(false)
  return p
@@ -522,7 +581,7 @@ function fillHistory(p){
  const label=r=>esc(r.name)+' · '+(r.sex||'').slice(0,1)+' · '+esc(r.input.replace(/^양력 /,''))+' · '+esc(r.dayP)+'일주'
  const fv=favs.map((r,i)=>[r,i]).filter(([r])=>match(r)),hs=pastList.map((r,i)=>[r,i]).filter(([r])=>match(r))
  sel.innerHTML='<option value="">이전에 본 사주 불러오기 ('+pastList.length+'건'+(favs.length?' · 보관 '+favs.length:'')+')</option>'
-  +(fv.length?'<optgroup label="★ 보관함">'+fv.map(([r,i])=>'<option value="f'+i+'">★ '+label(r)+(r.memo?' · '+esc(r.memo):'')+'</option>').join('')+'</optgroup>':'')
+  +favGroups().concat(['']).map(g=>{const it=fv.filter(([r])=>(r.group||'')===g);return it.length?'<optgroup label="★ 보관함'+(g?' · '+esc(g):(favGroups().length?' · 그룹 없음':''))+'">'+it.map(([r,i])=>'<option value="f'+i+'">★ '+label(r)+(r.memo?' · '+esc(r.memo):'')+'</option>').join('')+'</optgroup>':''}).join('')
   +(hs.length?'<optgroup label="최근 본 사주">'+hs.map(([r,i])=>'<option value="h'+i+'">'+label(r)+'</option>').join('')+'</optgroup>':'')
  p.q('hfind').hidden=pastList.length+favs.length<12
 }
@@ -569,15 +628,22 @@ async function toggleFav(p){
  }catch(err){alert('보관함에 저장하지 못했습니다: '+err.message)}
  finally{b.disabled=false}
 }
+let favFilter=''
+const favGroups=()=>[...new Set(favs.map(f=>(f.group||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ko'))
 function renderFavs(){
- const box=$('favList')
+ const box=$('favList'),groups=favGroups()
+ if(favFilter&&favFilter!=='-'&&!groups.includes(favFilter))favFilter=''
+ $('favGroupList').innerHTML=groups.map(g=>'<option value="'+esc(g)+'">').join('')
+ $('favFilter').innerHTML=groups.length?['','-',...groups].map(g=>'<button type=button data-g="'+esc(g)+'" aria-pressed="'+(favFilter===g)+'">'+(g===''?'전체 '+favs.length:g==='-'?'그룹 없음':esc(g)+' '+favs.filter(f=>f.group===g).length)+'</button>').join(''):''
  if(!favs.length){box.innerHTML='<p class=empty>보관한 사주가 없습니다.<br>원국 위의 ☆ 보관을 누르면 여기에 모입니다.</p>';return}
- box.innerHTML=favs.map((f,i)=>'<div class=favcard data-i="'+i+'">'
-  +'<div class=favtop><b>'+esc(f.name)+'</b><span class="'+(f.sex==='여자'?'f':'m')+'">'+esc(f.sex)+'</span><small>'+esc(f.input)+'</small></div>'
+ const shown=favs.map((f,i)=>[f,i]).filter(([f])=>!favFilter||(favFilter==='-'?!f.group:f.group===favFilter))
+ box.innerHTML=shown.map(([f,i])=>'<div class=favcard data-i="'+i+'">'
+  +'<div class=favtop><b>'+esc(f.name)+'</b><span class="'+(f.sex==='여자'?'f':'m')+'">'+esc(f.sex)+'</span><small>'+esc(f.input)+'</small>'+(f.group?'<em class=favg>'+esc(f.group)+'</em>':'')+'</div>'
   +'<div class=favp>'+[f.hourP,f.dayP,f.monthP,f.yearP].map((g,j)=>'<span><small>'+'시일월연'[j]+'</small>'+hz(esc(g))+'</span>').join('')+'</div>'
-  +'<input class=favmemo maxlength=200 placeholder="메모 (관계·특징 등)" value="'+esc(f.memo||'')+'">'
-  +'<div class=favbtns>'+(mode==='duo'?'<button type=button data-act=load0>첫째 칸에</button><button type=button data-act=load1>둘째 칸에</button>':'<button type=button data-act=load0>불러오기</button>')+'<button type=button data-act=del class=del>보관 해제</button></div></div>').join('')
+  +'<div class=favin><input class=favgroup list=favGroupList maxlength=20 placeholder="그룹 (예: 가족)" value="'+esc(f.group||'')+'"><input class=favmemo maxlength=200 placeholder="메모 (관계·특징 등)" value="'+esc(f.memo||'')+'"></div>'
+  +'<div class=favbtns>'+(mode==='duo'?'<button type=button data-act=load0>첫째 칸에</button><button type=button data-act=load1>둘째 칸에</button>':'<button type=button data-act=load0>불러오기</button>')+'<button type=button data-act=del class=del>보관 해제</button></div></div>').join('')||'<p class=empty>이 그룹에 보관한 사주가 없습니다.</p>'
 }
+$('favFilter').onclick=e=>{const b=e.target.closest('button');if(b){favFilter=b.dataset.g;renderFavs()}}
 $('favOpen').onclick=()=>{renderFavs();$('favDlg').showModal();if(token)api({action:'list'}).then(j=>{setFavs(j.favs);setHistory(j.list)}).catch(()=>{})}
 $('favList').onclick=async e=>{
  const btn=e.target.closest('button'),card=e.target.closest('.favcard');if(!btn||!card)return
@@ -586,15 +652,16 @@ $('favList').onclick=async e=>{
  $('favDlg').close();applyRecord(P[btn.dataset.act==='load1'?1:0],f)
 }
 $('favList').addEventListener('change',async e=>{
- if(!e.target.classList.contains('favmemo'))return
- const f=favs[+e.target.closest('.favcard').dataset.i];if(!f)return
- try{setFavs((await api({action:'favMemo',key:f.key,memo:e.target.value})).favs)}catch(err){alert('메모를 저장하지 못했습니다: '+err.message)}
+ const t=e.target,isMemo=t.classList.contains('favmemo'),isGroup=t.classList.contains('favgroup');if(!isMemo&&!isGroup)return
+ const f=favs[+t.closest('.favcard').dataset.i];if(!f)return
+ try{setFavs((await api(isMemo?{action:'favMemo',key:f.key,memo:t.value}:{action:'favGroup',key:f.key,group:t.value.trim()})).favs)}
+ catch(err){alert((isMemo?'메모':'그룹')+'를 저장하지 못했습니다: '+err.message)}
 })
 
 /* ---------- 궁합: 두 사람 원국 한 표 + 두 사람 사이 ---------- */
 function renderDuo(){
  const box=$('duoBoard'),cross=$('crossBox')
- if(mode!=='duo'||!P[0].st.ok||!P[1].st.ok||!P[0].st.A||!P[1].st.A){box.innerHTML='';cross.innerHTML='';$('amDuo').innerHTML='';return}
+ if(mode!=='duo'||!P[0].st.ok||!P[1].st.ok||!P[0].st.A||!P[1].st.A){box.innerHTML='';cross.innerHTML='';$('amDuo').innerHTML='';$('strDuo').innerHTML='';$('cmpBox').innerHTML='';return}
  const As=[P[0].st.A,P[1].st.A]
  const sep=(k,j)=>k&&!j?' class=sep':''
  const row=(f,cls='')=>'<tr class="'+cls+'">'+As.map((A,k)=>A.P.map((p,j)=>'<td'+sep(k,j)+'>'+(p?f(p,A,k):'–')+'</td>').join('')).join('')+'</tr>'
@@ -620,6 +687,8 @@ function renderDuo(){
   +crossSvg(As[0].P,As[1].P,rows,names)+relLegend()
   +'<details class=reldetail><summary>표로 자세히 보기 ('+rows.length+'개)</summary>'+relRowsTable(rows,'같은 자리 기둥 사이에 해당하는 작용이 없습니다.')+'</details>'
  $('amDuo').innerHTML=amDuoSection(As,names)
+ $('strDuo').innerHTML=names.map((n,k)=>'<div class=strone>'+strengthHTML(As[k],n)+'</div>').join('')
+ $('cmpBox').innerHTML=pairCompare()
  applyFlags()
 }
 
@@ -627,8 +696,8 @@ function renderDuo(){
 function resetResult(p,msg){
  const q=p.q
  q('output').innerHTML='<p class=empty>'+(msg||'출생 정보를 넣고<br>원국 만들기를 누르세요.')+'</p>'
- q('luck').innerHTML='';q('rel').innerHTML='';q('am').innerHTML='';q('title').textContent='사주 원국';q('hourName').textContent='';q('hourTime').textContent='';q('stepError').textContent=''
- for(const id of ['fav','png1','png2','copy','later','earlier','restore'])q(id).disabled=true
+ q('luck').innerHTML='';q('rel').innerHTML='';q('am').innerHTML='';q('str').innerHTML='';q('title').textContent='사주 원국';q('hourName').textContent='';q('hourTime').textContent='';q('stepError').textContent=''
+ for(const id of ['fav','png1','png2','copy','ai','later','earlier','restore'])q(id).disabled=true
  Object.assign(p.st,{ok:false,clip:'',name:'',rec:null,A:null,originalWall:undefined,originalUnknown:undefined})
  updateFavBtn(p);renderDuo()
 }
@@ -726,7 +795,7 @@ function run(p,step=0,check=false){
  q('earlier').disabled=unknown||wall<120
  q('restore').disabled=wall===st.originalWall
  q('stepError').textContent=''
- for(const id of ['fav','png1','png2','copy'])q(id).disabled=false
+ for(const id of ['fav','png1','png2','copy','ai'])q(id).disabled=false
  st.ok=true
  const raw=JSON.stringify({sex:st.sex,lunar,leap:q('leap').checked,y,m,d,unknown,h:unknown?'':h,mi:unknown?'':mi,loc:q('loc').value,lon:q('lon').value})
  st.rec={raw,name,sex:SEX[st.sex],input:inputText,solar:solarText,lunar:lunarText,place:placeText,settings:settingText,
@@ -1110,6 +1179,148 @@ function amDuoSection(As,names){
   +names.map((n,k)=>'<h3 class=amh>'+esc(n)+' 원국 안</h3>'+amList(E.amRelations(As[k].P),'원국 안에 암합이 없습니다.')).join('')+AM_LEGEND+AM_NOTE
 }
 
+/* ---------- 대운·세운 ↔ 원국 작용 ---------- */
+REL.COLOR.am='#8a6514'
+const LR_ORDER=['chung','hyung','hap','wg','ph','am']
+/** 운 간지 n이 원국 P와 만드는 작용: [{k,s,t(대상),cat}] (우합 제외, 암합은 본기설·통록합만) */
+E.luckRel=function(n,P){
+ const a=mod(n,10),z=mod(n,12),L='시일월연',ps=P.filter(Boolean),zs=ps.map(p=>p.z),rows=[],full=new Set()
+ for(const [list,kind,tag] of [[REL.SAN,'삼합','san'],[REL.BANG,'방합','bang'],[REL.SAMHYUNG,'형','hyung']])
+  list.forEach((g,gi)=>{const t=g.slice(0,3),rest=t.filter(x=>x!==z)
+   if(t.includes(z)&&rest.length===2&&rest.every(x=>zs.includes(x))&&!t.every(x=>zs.includes(x))){
+    full.add(tag+gi)
+    rows.push({k:kind,cat:relCat(kind),s:kind==='형'?'삼형 완성':kind+' '+g[3]+(kind==='삼합'?'국':'방')+' 완성',t:'원국 '+rest.map(x=>han[1][x]).join('')+'와'})
+   }})
+ for(const p of ps){
+  const tS=L[p.j]+'간 '+han[0][p.a],tB=L[p.j]+'지 '+han[1][p.z]
+  const two=[a,p.a].sort((x,y)=>x-y).map(x=>han[0][x]).join('')
+  for(const r of E.stemPair(a,p.a))rows.push({k:r.k,cat:relCat(r.k),s:two+(r.k==='천간합'?r.s:'충'),t:tS})
+  for(const r of E.branchPair(z,p.z)){
+   if(r.k==='우합'||r.san!=null&&full.has('san'+r.san)||r.bang!=null&&full.has('bang'+r.bang)||r.hy>=0&&full.has('hyung'+r.hy))continue
+   rows.push({k:r.k,cat:relCat(r.k),s:r.s,t:tB})
+  }
+  for(const r of E.amBranch(z,p.z))if(amRank(r)<2)rows.push({k:'암합',cat:'am',s:'암합 '+'木火土金水'[r.el],t:tB})
+ }
+ return rows.sort((x,y)=>LR_ORDER.indexOf(x.cat)-LR_ORDER.indexOf(y.cat))
+}
+const luckDots=rows=>{const cats=[...new Set(rows.map(r=>r.cat))];return cats.length?'<em class=ldots>'+cats.slice(0,4).map(c=>'<i style="background:'+REL.COLOR[c]+'"></i>').join('')+'</em>':'<em class=ldots></em>'}
+function luckRelHTML(rows,title){
+ return '<div class=lrel><b class=lrt>'+hz(title)+' ↔ 원국</b>'+(rows.length?rows.map(r=>'<span class=lchip style="--c:'+REL.COLOR[r.cat]+'"><b>'+hz(r.s)+'</b>'+hz(r.t)+'</span>').join(''):'<span class=lnone>뚜렷한 작용 없음</span>')+'</div>'
+}
+const luckRelText=rows=>rows.length?rows.map(r=>r.s+'('+r.t+')').join(', '):'뚜렷한 작용 없음'
+const LUCK_LEGEND='<div class="legend2 lleg">'+[['chung','충'],['hyung','형'],['hap','합'],['wg','원진·귀문'],['ph','파·해'],['am','암합']].map(([c,t])=>'<span><i style="background:'+REL.COLOR[c]+';width:9px;height:9px;border-radius:50%"></i>'+t+'</span>').join('')+'</div>'
+
+/* ---------- 일간 힘 (득령·득지·득세) · 참고 ---------- */
+E.strength=function(A){
+ const P=A.P,de=A.ds>>1,help=e=>e===de||e===(de+4)%5,kindOf=e=>e===de?'비겁':e===(de+4)%5?'인성':''
+ const m=P[2],d=P[1],mE=E.bElem(m.z),dE=E.bElem(d.z)
+ const others=[]
+ for(const p of P)if(p){if(p.j!==1)others.push({c:han[0][p.a],e:p.a>>1,w:'시일월연'[p.j]+'간'});if(p.j===0||p.j===3)others.push({c:han[1][p.z],e:E.bElem(p.z),w:'시일월연'[p.j]+'지'})}
+ const cnt=others.filter(o=>help(o.e)).length,need=Math.floor(others.length/2)+1
+ const r={ryeong:help(mE),ji:help(dE),se:cnt>=need,mC:han[1][m.z],mE,dC:han[1][d.z],dE,others,cnt,need,kindOf,help,ruler:A.ruler,dsC:han[0][A.ds],de}
+ const n=r.ryeong+r.ji+r.se
+ r.lean=n>=2?'신강 쪽':n===0?'신약 쪽':r.ryeong?'중간 · 득령만 함':'중간 · 신약 쪽에 가까움'
+ r.n=n
+ return r
+}
+function strengthHTML(A,name){
+ const r=E.strength(A),ok=v=>v?'<b class=ok>○ 얻음</b>':'<b class=no>× 못 얻음</b>',el=e=>'<span class="hz h'+e+'">'+'木火土金水'[e]+'</span>'
+ const why=(c,e)=>hz(c)+'('+el(e)+')'+(r.kindOf(e)?' = 일간을 돕는 '+r.kindOf(e):' = 돕지 않음')
+ return '<div class=sect><h2>'+(name?esc(name)+' · ':'')+'일간의 힘</h2><span class=tag>참고 · 간이 판정</span></div>'
+  +'<p class=hint2>일간 '+hz(r.dsC)+'('+el(r.de)+') 기준. 같은 오행(비겁)이나 일간을 생하는 오행(인성)이면 돕는다고 봅니다.</p>'
+  +'<div class=strgrid>'
+  +'<div class=stritem><div class=strh><span>득령</span>'+ok(r.ryeong)+'</div><p>월지 '+why(r.mC,r.mE)+'<br><small>월령 사령 천간 '+hz(r.ruler)+'</small></p></div>'
+  +'<div class=stritem><div class=strh><span>득지</span>'+ok(r.ji)+'</div><p>일지 '+why(r.dC,r.dE)+'</p></div>'
+  +'<div class=stritem><div class=strh><span>득세</span>'+ok(r.se)+'</div><p>나머지 '+r.others.length+'글자 중 '+r.cnt+'개가 도움 (기준 '+r.need+'개 이상)<br><small>'+r.others.map(o=>'<span class="'+(r.help(o.e)?'sh':'')+'">'+o.w+' '+hz(o.c)+'</span>').join(' ')+'</small></p></div>'
+  +'</div><p class=strlean>세 가지 중 <b>'+r.n+'</b>개 → <b>'+r.lean+'</b></p>'
+  +'<p class=relnote>간이 판정입니다. 월령을 얼마나 무겁게 보는지, 지장간·합화·12운성을 어떻게 셈하는지에 따라 학파마다 결론이 다릅니다.</p>'
+}
+const strengthText=A=>{const r=E.strength(A);return '득령 '+(r.ryeong?'○':'×')+'(월지 '+r.mC+') · 득지 '+(r.ji?'○':'×')+'(일지 '+r.dC+') · 득세 '+(r.se?'○':'×')+'('+r.cnt+'/'+r.others.length+') → 간이 판정 '+r.lean}
+
+/* ---------- 궁합 비교 ---------- */
+const SPOUSE_NOTE='전통 해석에서는 남자에게 재성(정재·편재), 여자에게 관성(정관·편관)을 배우자 별로 봅니다.'
+function pairCompare(){
+ const [a,b]=[P[0].st,P[1].st],As=[a.A,b.A],N=[a.name,b.name]
+ const starOf=(k,o)=>E.star(As[k].ds,As[o].ds)
+ const spouse=(k,s)=>P[k].st.sex===0?/^(정재|편재)$/.test(s):/^(정관|편관)$/.test(s)
+ const rel=E.stemPair(As[0].ds,As[1].ds)
+ const card=(k,o)=>{const s=starOf(k,o);return '<div class=pcard><div class=pwho>'+esc(N[k])+'<small>일간 '+hz(han[0][As[k].ds])+'</small></div><div class=parrow>에게 <b>'+esc(N[o])+'</b>의 일간 '+hz(han[0][As[o].ds])+'은</div><div class=pstar>'+s+(spouse(k,s)?'<em>배우자 별</em>':'')+'</div></div>'}
+ // 오행 보완
+ const C=As.map(A=>A.counts)
+ const fill=[];for(let e=0;e<5;e++){if(!C[0][e]&&C[1][e])fill.push(esc(N[1])+'이(가) '+esc(N[0])+'에게 없는 <b class="hz h'+e+'">'+'木火土金水'[e]+'</b>을(를) '+C[1][e]+'개 가짐');if(!C[1][e]&&C[0][e])fill.push(esc(N[0])+'이(가) '+esc(N[1])+'에게 없는 <b class="hz h'+e+'">'+'木火土金水'[e]+'</b>을(를) '+C[0][e]+'개 가짐')}
+ const both=[];for(let e=0;e<5;e++)if(!C[0][e]&&!C[1][e])both.push('<b class="hz h'+e+'">'+'木火土金水'[e]+'</b>')
+ const mx=Math.max(...C[0],...C[1],1)
+ const ohRows='木火土金水'.split('').map((c,e)=>'<div class=ohc><span class="hz h'+e+'">'+c+'</span><div class=ohb><i class="e'+e+'" style="width:'+(C[0][e]/mx*100)+'%">'+(C[0][e]||'')+'</i></div><div class="ohb r"><i class="e'+e+'" style="width:'+(C[1][e]/mx*100)+'%">'+(C[1][e]||'')+'</i></div></div>').join('')
+ return '<div class=sect><h2>궁합 비교</h2><span class=tag>참고</span></div>'
+  +'<h3 class=amh>일간 관계</h3><div class=pcards>'+card(0,1)+card(1,0)+'</div>'
+  +'<p class=hint2>두 일간 사이: '+(rel.length?rel.map(r=>'<b>'+hz(r.s)+'</b>').join(' · '):'합·충 없음')+'. '+SPOUSE_NOTE+'</p>'
+  +'<h3 class=amh>오행 보완</h3><div class=ohcmp><div class=ohhead><span></span><b>'+esc(N[0])+'</b><b>'+esc(N[1])+'</b></div>'+ohRows+'</div>'
+  +'<p class=hint2>'+(fill.length?fill.join('<br>'):'한쪽에만 없는 오행을 상대가 채워 주는 경우는 없습니다.')+(both.length?'<br>두 사람 모두 없는 오행: '+both.join(' '):'')+'</p>'
+  +'<h3 class=amh>대운 흐름 나란히</h3>'+daeunTimeline()
+}
+const pairCompareText=()=>{
+ const [a,b]=[P[0].st,P[1].st],As=[a.A,b.A]
+ return '[궁합 비교]\n'+a.name+'에게 '+b.name+' 일간 '+han[0][As[1].ds]+' = '+E.star(As[0].ds,As[1].ds)+'\n'+b.name+'에게 '+a.name+' 일간 '+han[0][As[0].ds]+' = '+E.star(As[1].ds,As[0].ds)
+  +'\n오행 '+a.name+' '+As[0].counts.map((v,j)=>'木火土金水'[j]+v).join(' ')+' / '+b.name+' '+As[1].counts.map((v,j)=>'木火土金水'[j]+v).join(' ')
+  +'\n일간의 힘 '+a.name+': '+strengthText(As[0])+'\n일간의 힘 '+b.name+': '+strengthText(As[1])
+}
+/** 두 사람 대운을 같은 연도 축에 나란히 (올해 기준 앞 20년 ~ 뒤 40년) */
+function daeunTimeline(){
+ const cy=new Date(Date.now()+540*60000).getUTCFullYear(),Y0=Math.floor((cy-20)/10)*10,Y1=Y0+60
+ const X0=58,X1=340,x=y=>X0+(Math.min(Math.max(y,Y0),Y1)-Y0)/(Y1-Y0)*(X1-X0)
+ let g=''
+ for(let y=Y0;y<=Y1;y+=10)g+='<line x1="'+x(y)+'" y1="14" x2="'+x(y)+'" y2="104" stroke="#e3e8e2"/><text x="'+x(y)+'" y="118" text-anchor="middle" font-size="10" fill="#6b7a72">'+y+'</text>'
+ P.forEach((p,k)=>{
+  const st=p.st,y0=22+k*42,list=st.daeun||[]
+  g+='<text x="2" y="'+(y0+21)+'" font-size="12" font-weight="700" fill="#243f38">'+svgEsc(st.name.slice(0,4))+'</text>'
+  const segs=[{a:st.by,b:list[0]?list[0].y:st.by,n:null}].concat(list.map((d,i)=>({a:d.y,b:list[i+1]?list[i+1].y:d.y+10,n:d.n})))
+  for(const s of segs){if(s.b<=Y0||s.a>=Y1||s.b<=s.a)continue
+   const xa=x(s.a),xb=x(s.b),w=xb-xa
+   if(s.n==null){g+='<rect x="'+(xa+.6)+'" y="'+(y0+.5)+'" width="'+(w-1.2)+'" height="29" rx="5" fill="none" stroke="#9aa59f" stroke-dasharray="3 3"/>';continue}
+   const e=mod(s.n,10)>>1,[bg,fg]=e===3?['#cdd3d8','#2a343c']:ELC[e]
+   g+='<rect x="'+(xa+.6)+'" y="'+y0+'" width="'+(w-1.2)+'" height="30" rx="5" fill="'+bg+'" stroke="rgba(28,49,43,.15)"/>'
+   if(w>=24)g+='<text x="'+(xa+w/2)+'" y="'+(y0+20)+'" text-anchor="middle" font-size="12.5" font-weight="700" fill="'+fg+'">'+E.gz(s.n)+'</text>'
+  }
+ })
+ g+='<line x1="'+x(cy)+'" y1="16" x2="'+x(cy)+'" y2="106" stroke="#c2412f" stroke-width="2"/><text x="'+x(cy)+'" y="12" text-anchor="middle" font-size="10.5" font-weight="700" fill="#c2412f">'+cy+'</text>'
+ return '<svg class=relsvg width="360" height="124" viewBox="0 0 360 124" role=img aria-label="두 사람 대운 타임라인">'+g+'</svg><p class=relnote>칸 색은 대운 천간의 오행입니다. 빨간 선은 올해, 점선 칸은 첫 대운 전입니다.</p>'
+}
+
+/* ---------- AI 입력 프롬프트 ---------- */
+let aiTarget=null
+const AI_KIND={whole:'원국 종합 풀이',luck:'대운·올해 운 흐름',pair:'궁합'}
+function buildPrompt(){
+ const kind=$('aiKind').value,len=$('aiLen').value,school=$('aiSchool').checked
+ const lenTxt={short:'핵심만 10줄 안팎으로 짧게',mid:'항목별로 적당한 길이로',long:'항목마다 근거를 들어 자세히'}[len]
+ const rules=['아래 [계산 결과]는 만세력 프로그램이 계산한 값이다. 간지·십성·운성 등은 이 값만 근거로 쓰고, 새로 계산하거나 지어내지 마라.',
+  school?'신강·신약, 용신, 암합 범위, 합화 여부처럼 학파마다 갈리는 부분은 견해를 나눠 설명하고, 어느 견해를 따랐는지 밝혀라.':'해석이 갈리는 부분은 그렇다고 짧게 밝혀라.',
+  '좋다·나쁘다를 단정하지 말고, 성향과 흐름을 설명하는 방식으로 써라. 건강·법률·재정 결정은 전문가와 상의하라고 덧붙여라.',
+  '한국어로, '+lenTxt+' 써라.']
+ let task,data
+ if(kind==='pair'){
+  const [a,b]=[P[0].st,P[1].st]
+  task='두 사람의 궁합을 풀이해라. 순서: 1) 두 일간의 관계(서로에게 어떤 십성인지) 2) 오행 보완 3) 두 사람 사이 간지 작용과 암합 4) 같은 시기 대운 흐름 5) 서로 맞춰 가면 좋을 점.'
+  const cross=E.cross(a.A.P,b.A.P).map(r=>r.k+' '+r.w+' '+r.c+': '+r.d).join('\n')
+  const am=E.amCross(a.A.P,b.A.P,[a.name,b.name]).filter(r=>amRank(r)<2).map(amText).join('\n')
+  data='['+a.name+']\n'+a.clip+'\n\n['+b.name+']\n'+b.clip+'\n\n'+pairCompareText()+'\n[두 사람 사이 간지 작용(같은 자리)]\n'+(cross||'없음')+'\n[두 사람 사이 암합(본기설·통록합·암명합 기본)]\n'+(am||'없음')
+ }else{
+  const st=aiTarget.st
+  task=kind==='luck'?'이 사람의 운 흐름을 풀이해라. 순서: 1) 지금 대운의 성격과 원국과의 작용 2) 올해 세운과 원국·대운과의 작용 3) 앞으로 3년 흐름 4) 유의할 점.'
+   :'이 사람의 원국을 종합 풀이해라. 순서: 1) 일간과 일간의 힘(득령·득지·득세) 2) 오행·십성 분포 3) 간지 작용과 암합 4) 신살은 참고로만 5) 대운 흐름 요약.'
+  data=st.clip+'\n[일간의 힘] '+strengthText(st.A)
+ }
+ $('aiText').value='[역할]\n너는 명리학(사주) 해석을 돕는 상담가다.\n\n[규칙]\n'+rules.map(r=>'- '+r).join('\n')+'\n\n[요청 · '+AI_KIND[kind]+']\n'+task+'\n\n[계산 결과]\n'+data
+ $('aiCount').textContent=$('aiText').value.length.toLocaleString()+'자'
+}
+function openPrompt(target){
+ aiTarget=target
+ const pair=target==='pair'
+ $('aiKind').querySelector('[value=pair]').hidden=!pair
+ for(const v of ['whole','luck'])$('aiKind').querySelector('[value='+v+']').hidden=pair
+ $('aiKind').value=pair?'pair':'whole'
+ buildPrompt();$('aiDlg').showModal()
+}
+
 const engineOpt=()=>({gengChou:$('noble').value==='1',salMode:$('sal').value})
 
 /* ---------- 오행 막대 ---------- */
@@ -1157,6 +1368,7 @@ function renderLuck(p,{pillars,kst,list,i,day,unknown,month,year}){
  drawChart(p.q('output').querySelector('.chart'),A)
  p.q('rel').innerHTML=relSection(A,st.name)
  p.q('am').innerHTML=amSection(A,st.name)
+ p.q('str').innerHTML=strengthHTML(A,st.name)
  const matrix=[['천간 십성',(a)=>star(a)],['지지 십성',(_,b)=>branchStar(b)],['지장간',(_,b)=>E.HIDDEN[b]],['12운성',(_,b)=>stage(b)],['12신살',(_,b,j)=>sal(b,j)]]
   .map(([key,fn])=>[key,...pillars.map((v,j)=>v===null?'–':fn(mod(v,10),mod(v,12),j))])
  const forward=mod(year,2)===st.sex,dir=forward?1:-1,j=i+(forward?1:0),gap=Math.abs(kst-list[j]),round=$('rule').value==='1'
@@ -1177,14 +1389,15 @@ function renderLuck(p,{pillars,kst,list,i,day,unknown,month,year}){
   '[대운] '+intro,...daeunRows.map(x=>'  '+x),
   '[세운 전체 '+by+'~'+lastYear+'] (천간 십성/지지 십성·12운성)',seunAll.join(', ')].join('\n')
  const original=st.clip+'\n'+report
+ st.daeun=Array.from({length:10},(_,k)=>({y:yr(start(k)),n:month+dir*(k+1)}));st.by=by
  let current=-1;while(current<9&&start(current+1)<=now)current++
- let chosen=Math.max(0,current),selected=sy
+ let chosen=Math.max(0,current),selected=sy,drelText=''
  p.q('output').querySelector('.sub').insertAdjacentHTML('beforeend','<br>세는나이 · '+(cy>=by?cy+'년 '+(cy-by+1)+'세':'출생 연도 1세'))
- L.innerHTML='<div class=row><h2>대운 <span class=tag>'+(forward?'순행':'역행')+' · 10년 단위</span></h2><button type=button class=jump data-k=today>현재 운 보기</button></div><p>'+intro+'</p><div data-k=big class=strip></div><div class=summary data-k=range></div><div class="row annual"><h2>세운 <span class=tag>입춘 기준</span></h2><div class=nav><button type=button data-k=prev>‹ 이전 대운</button><button type=button data-k=next>다음 대운 ›</button></div></div><div class=strip data-k=small></div><div class=summary data-k=reading aria-live=polite></div><small class=hint>출생 연도를 1세로 계산합니다. 대운을 선택하면 해당 기간의 세운이 표시됩니다. 붉은 숫자는 현재 운입니다.</small>'
+ L.innerHTML='<div class=row><h2>대운 <span class=tag>'+(forward?'순행':'역행')+' · 10년 단위</span></h2><button type=button class=jump data-k=today>현재 운 보기</button></div><p>'+intro+'</p><div data-k=big class=strip></div><div class=summary data-k=range></div><div data-k=drel></div><div class="row annual"><h2>세운 <span class=tag>입춘 기준</span></h2><div class=nav><button type=button data-k=prev>‹ 이전 대운</button><button type=button data-k=next>다음 대운 ›</button></div></div><div class=strip data-k=small></div><div class=summary data-k=reading aria-live=polite></div><div data-k=srel></div>'+LUCK_LEGEND+'<small class=hint>출생 연도를 1세로 계산합니다. 대운을 선택하면 해당 기간의 세운이 표시됩니다. 붉은 숫자는 현재 운입니다.</small>'
  function card(n,key,label,sub,on,live){
   let a=mod(n,10),b=mod(n,12)
   let glyph=(r,x,e)=>'<span class="'+kinds[e]+'">'+han[r][x]+'<i>'+kor[r][x]+'</i></span>'
-  return '<button type=button data-key="'+key+'" aria-pressed="'+on+'" class="'+(live?'now':'')+'"><b>'+label+'</b><small>'+sub+'</small>'+star(a)+glyph(0,a,a>>1)+glyph(1,b,E.bElem(b))+branchStar(b)+'<small>'+stage(b)+'</small></button>'
+  return '<button type=button data-key="'+key+'" aria-pressed="'+on+'" class="'+(live?'now':'')+'"><b>'+label+'</b><small>'+sub+'</small>'+star(a)+glyph(0,a,a>>1)+glyph(1,b,E.bElem(b))+branchStar(b)+'<small>'+stage(b)+'</small>'+luckDots(E.luckRel(n,A.P))+'</button>'
  }
  function reveal(k){let el=lq(k),btn=el.querySelector('[aria-pressed=true]');if(btn)el.scrollLeft+=btn.getBoundingClientRect().left-el.getBoundingClientRect().left-(el.clientWidth-btn.offsetWidth)/2}
  function read(){
@@ -1193,7 +1406,9 @@ function renderLuck(p,{pillars,kst,list,i,day,unknown,month,year}){
   if(!round)for(let k=0;k<=10;k++)if(yr(start(k))===selected)msg+=' · '+date(start(k))+' 교운(추정) '+(k?title(month+dir*k):'첫 대운 전')+' → '+title(month+dir*(k+1))
   lq('reading').innerHTML=hz(msg)
   for(let el of lq('small').children)el.setAttribute('aria-pressed',+el.dataset.key===selected)
-  st.clip=original+'\n[화면에서 선택한 운] '+lq('range').textContent+'\n'+msg
+  const srows=E.luckRel(n,A.P)
+  lq('srel').innerHTML=luckRelHTML(srows,'세운 '+E.gz(n))
+  st.clip=original+'\n[화면에서 선택한 운] '+lq('range').textContent+(drelText?'\n대운–원국 작용: '+drelText:'')+'\n'+msg+'\n세운–원국 작용: '+luckRelText(srows)
   reveal('small')
  }
  function paint(){
@@ -1207,6 +1422,7 @@ function renderLuck(p,{pillars,kst,list,i,day,unknown,month,year}){
   let msg=chosen<0?'첫 대운 전 · 출생부터 '+(round?yr(start(0))+'년':date(start(0)))+' 이전':title(month+dir*(chosen+1))+' 대운 · '+(round?first+'년 ~ '+last+'년':date(start(chosen))+' ~ '+date(start(chosen+1)-86400000))
   if(from<first)msg+=' · 아직 입춘 전이라 '+sy+'년 세운 포함'
   lq('range').innerHTML=hz(msg+(round?' · 세는나이':' · 세는나이, 교운일 추정'))
+  if(chosen>=0){const dn=month+dir*(chosen+1),drows=E.luckRel(dn,A.P);lq('drel').innerHTML=luckRelHTML(drows,'대운 '+E.gz(dn));drelText=luckRelText(drows)}else{lq('drel').innerHTML='';drelText=''}
   if(!Number.isFinite(selected)||selected<from||selected>to)selected=sy>=from&&sy<=to?sy:first
   let small=''
   for(let y=from;y<=to;y++)small+=card(y-4,y,y+'년',y-by+1+'세',y===selected,y===sy)
@@ -1296,8 +1512,11 @@ $('dl').onclick=()=>{const a=document.createElement('a');a.href=$('imgOut').src;
 $('share').onclick=async()=>{try{await navigator.share({files:[imgFile],title:imgFile.name})}catch(err){if(err.name!=='AbortError')alert('공유하지 못했습니다. 다운로드를 이용하세요.')}}
 $('pairPng').onclick=()=>{
  if(!P[0].st.ok||!P[1].st.ok){alert('두 사람의 원국을 먼저 만드세요.');return}
- exportPng(stage=>{stage.append(head(),cleanClone($('duoBoard')),cleanClone($('crossBox')),cleanClone($('amDuo')))},720,P[0].st.name+'_'+P[1].st.name+'_궁합')
+ exportPng(stage=>{stage.append(head(),cleanClone($('duoBoard')),cleanClone($('cmpBox')),cleanClone($('crossBox')),cleanClone($('amDuo')),cleanClone($('strDuo')))},720,P[0].st.name+'_'+P[1].st.name+'_궁합')
 }
+$('aiKind').onchange=$('aiLen').onchange=$('aiSchool').onchange=buildPrompt
+$('aiCopy').onclick=async()=>{const b=$('aiCopy');try{await navigator.clipboard.writeText($('aiText').value);b.textContent='복사 완료';setTimeout(()=>b.textContent='프롬프트 복사',1600)}catch{$('aiText').select();document.execCommand('copy')}}
+$('pairAi').onclick=()=>{if(!P[0].st.ok||!P[1].st.ok){alert('두 사람의 원국을 먼저 만드세요.');return}openPrompt('pair')}
 loadHistory()
 </script>
 
