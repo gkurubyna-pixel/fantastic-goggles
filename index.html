@@ -288,7 +288,41 @@ summary{cursor:pointer}
 .strh .ok{color:#18613f}.strh .no{color:#9a3a2a}
 .stritem p{margin:6px 0 0;font-size:13.5px;line-height:1.55}
 .stritem small{color:#4f5f57;font-size:12.5px}.stritem small .sh{font-weight:800;color:#18613f}
-.strlean{font-size:15px;margin:10px 0 0}.strlean b{font-size:16px}
+.strsum{width:100%;border-collapse:collapse;margin:8px 0 4px;font-size:14px;background:#fff;border:1px solid #e3e8e2;border-radius:12px;overflow:hidden}
+.strsum th,.strsum td{padding:8px 9px;border-bottom:1px solid #edf0ea;text-align:left;vertical-align:middle;line-height:1.45}
+.strsum tr:last-child th,.strsum tr:last-child td{border-bottom:none}
+.strsum th{font-weight:800;color:#243f38;width:30%;font-size:13.5px;background:#f7f8f4}
+.strsum td:last-child{width:150px;text-align:center}
+.strdet .relsvg{max-width:440px}
+.lean{display:inline-block;font:800 13.5px var(--sans);border-radius:12px;padding:3px 10px;white-space:nowrap}
+.lean.ls{background:#f6e4d2;color:#7a3a10}.lean.lw{background:#dfe9f5;color:#1d4774}.lean.lm{background:#eceff1;color:#3d4a54}
+.leannote{display:block;font-size:11.5px;color:#55655d;margin-top:2px}
+.strdet{margin-top:12px;border:1px solid #e3e8e2;border-radius:12px;background:#fdfdfb;padding:0 12px}
+.strdet summary{font-weight:800;font-size:15px;color:#243f38;padding:11px 0;cursor:pointer}
+.strdet[open]{padding-bottom:10px}
+.strp{font-size:14.5px;line-height:1.6;margin:8px 0 0}
+.rootgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.rootcol{display:flex;flex-direction:column;gap:4px}
+.rooth{font-weight:800;font-size:13.5px;text-align:center;padding:3px 0;border-bottom:2px solid #e3e8e2}
+.rootc{border:1px solid #e3e8e2;border-radius:8px;padding:4px 3px;text-align:center;background:#fff;line-height:1.3}
+.rootc b{display:block;font:800 18px var(--serif)}
+.rootc small{display:block;font-size:11px;color:#4f5f57}
+.rootc.kb{background:#1f6f50;border-color:#1f6f50}.rootc.kb b,.rootc.kb small,.rootc.kb .hz{color:#fff}
+.rootc.ki{background:#d7ecdf;border-color:#a9d2b8}.rootc.ki small{color:#16503a}
+.rootc.mini{display:inline-block;padding:0 7px;font-size:11.5px;font-weight:700}
+.scrow{display:grid;grid-template-columns:78px 1fr auto;gap:8px;align-items:center;margin:6px 0}
+.scrow>b{font-size:13.5px}
+.scbar{position:relative;height:24px;background:#eef0ec;border-radius:6px;overflow:hidden}
+.scbar i{position:absolute;left:0;top:0;bottom:0;background:#2f7d5c}
+.scbar em{position:absolute;left:50%;top:0;bottom:0;width:2px;background:#c2412f;padding:0;border-radius:0}
+.scwrap small{display:block;font:800 12.5px var(--sans);color:#1c312b;margin-bottom:2px}
+.scbar{height:16px}
+.sctab{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+.sctab th,.sctab td{border-bottom:1px solid #edf0ea;padding:5px 4px;text-align:center}
+.sctab th{background:#f3f5f0;font-size:12px}
+.sctab td.kb{color:#18613f;font-weight:800}
+.sctab td small{color:#5f6f67;font-weight:500}
+.sctab .sum td{font-weight:800;border-top:2px solid #d9ded6}
 /* 궁합 비교 */
 .cmpBox{margin-top:18px;border-top:1px solid #e3e5dc;padding-top:14px}
 .pcards{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -364,7 +398,7 @@ body.locked #shell{display:none}body:not(.locked) .gate{display:none}
 .stage .brand{font-size:12px;color:var(--faint);margin-top:14px;text-align:right}
 .stage .hint{display:none}
 .stage .reldetail summary{display:none}
-.stage .amwide summary{display:block;list-style:none;font-weight:700}
+.stage .amwide summary,.stage .strdet summary{display:block;list-style:none;font-weight:700}
 .stage .relsvg{max-width:none;margin:6px 0}
 
 /* 화면 크기별 */
@@ -385,7 +419,7 @@ body.locked #shell{display:none}body:not(.locked) .gate{display:none}
  .output .sub{font-size:13.5px}
  .term{font-size:13px;padding:9px 10px}
 }
-@media(max-width:560px){.strgrid{grid-template-columns:1fr}.pstar{font-size:19px}}
+@media(max-width:560px){.strgrid{grid-template-columns:1fr}.pstar{font-size:19px}.strsum tr{display:grid;grid-template-columns:1fr auto;border-bottom:1px solid #edf0ea}.strsum tr:last-child{border-bottom:none}.strsum th{grid-column:1/-1;width:auto;border-bottom:none;padding:7px 9px 0;background:none;font-size:13.5px}.strsum td{border-bottom:none;font-size:13.5px;padding:3px 9px 8px}.strsum td:last-child{width:auto;align-self:center}.strsum{background:#fff}.lean{font-size:12.5px;padding:3px 7px}.rootc b{font-size:16px}.rootc small{font-size:10.5px}}
 @media(max-width:380px){header nav button.favopen{font-size:0}header nav button.favopen::before{content:'★';font-size:16px}}
 </style>
 
@@ -687,7 +721,7 @@ function renderDuo(){
   +crossSvg(As[0].P,As[1].P,rows,names)+relLegend()
   +'<details class=reldetail><summary>표로 자세히 보기 ('+rows.length+'개)</summary>'+relRowsTable(rows,'같은 자리 기둥 사이에 해당하는 작용이 없습니다.')+'</details>'
  $('amDuo').innerHTML=amDuoSection(As,names)
- $('strDuo').innerHTML=names.map((n,k)=>'<div class=strone>'+strengthHTML(As[k],n)+'</div>').join('')
+ $('strDuo').innerHTML=names.map((n,k)=>'<div class=strone>'+strengthHTML(As[k],n,false)+'</div>').join('')
  $('cmpBox').innerHTML=pairCompare()
  applyFlags()
 }
@@ -822,8 +856,10 @@ const E={
  voids:n=>{const x=mod(10-2*Math.floor(mod(n,60)/10),12);return han[1][x]+han[1][x+1]},
  noble:(ds,gengChou)=>(ds===6&&gengChou)?'丑未':'丑未 申子 亥酉 亥酉 丑未 申子 寅午 寅午 卯巳 卯巳'.split(' ')[ds],
  roots:z=>{const h=E.HIDDEN[z];return [h[0],h.length===3?h[1]:null,h.at(-1)]},
+ /** 월령 사령 경계(절입 뒤 일수): [여기 끝, 중기 끝] */
+ CUT:[[10,10],[9,12],[7,14],[10,10],[9,12],[7,14],[10,19],[9,12],[7,14],[10,10],[9,12],[7,14]],
  ruler(mz,days){
-  const cut=[[10,10],[9,12],[7,14],[10,10],[9,12],[7,14],[10,19],[9,12],[7,14],[10,10],[9,12],[7,14]][mz],r=E.roots(mz)
+  const cut=E.CUT[mz],r=E.roots(mz)
   return han[0][kor[0].indexOf(r[days<cut[0]?0:days<cut[1]?1:2])]
  },
  /** 천간 a와 b의 관계 */
@@ -864,7 +900,7 @@ const E={
   const vy=E.voids(P[3].n),vd=E.voids(P[1].n)
   const counts=[0,0,0,0,0];for(const p of P)if(p){counts[p.a>>1]++;counts[E.bElem(p.z)]++}
   return {P,ds,db,yb,noble,vy,vd,counts,salRef,
-   ruler:E.ruler(P[2].z,elapsed/1440),
+   ruler:E.ruler(P[2].z,elapsed/1440),rulerDays:elapsed/1440,
    star:x=>E.star(ds,x),branchStar:z=>E.branchStar(ds,z),stage:z=>E.life(ds,z),
    sal:(z,j)=>E.sal(j>=4?j-4:salRef(j),z)}
  },
@@ -1210,32 +1246,103 @@ function luckRelHTML(rows,title){
 const luckRelText=rows=>rows.length?rows.map(r=>r.s+'('+r.t+')').join(', '):'뚜렷한 작용 없음'
 const LUCK_LEGEND='<div class="legend2 lleg">'+[['chung','충'],['hyung','형'],['hap','합'],['wg','원진·귀문'],['ph','파·해'],['am','암합']].map(([c,t])=>'<span><i style="background:'+REL.COLOR[c]+';width:9px;height:9px;border-radius:50%"></i>'+t+'</span>').join('')+'</div>'
 
-/* ---------- 일간 힘 (득령·득지·득세) · 참고 ---------- */
+/* ---------- 일간의 힘 · 학파별 (참고) ---------- */
+/** 지장간과 사령 일수 (여기·중기·본기, 30일 기준) */
+E.hiddenDays=z=>{const h=[...E.HIDDEN[z]],[c0,c1]=E.CUT[z],d=h.length===3?[c0,c1-c0,30-c1]:[c0,30-c0]
+ return h.map((c,i)=>({s:kor[0].indexOf(c),c:han[0][kor[0].indexOf(c)],pos:i===h.length-1?'본기':i===0?'여기':'중기',days:d[i]}))}
+const SCORE_W={stem:10,branch:[15,15,30,10]}   // 시지·일지·월지·연지 (일간 제외 합계 100)
+const LEAN_CLS={'신강 쪽':'ls','신약 쪽':'lw','중간':'lm'}
 E.strength=function(A){
- const P=A.P,de=A.ds>>1,help=e=>e===de||e===(de+4)%5,kindOf=e=>e===de?'비겁':e===(de+4)%5?'인성':''
+ const P=A.P,de=A.ds>>1,kindOf=e=>e===de?'비겁':e===(de+4)%5?'인성':'',help=e=>!!kindOf(e)
+ const leanOf=n=>n>=2?'신강 쪽':n===0?'신약 쪽':'중간'
  const m=P[2],d=P[1],mE=E.bElem(m.z),dE=E.bElem(d.z)
+ // 1. 간이법 (본기 대표 오행)
  const others=[]
  for(const p of P)if(p){if(p.j!==1)others.push({c:han[0][p.a],e:p.a>>1,w:'시일월연'[p.j]+'간'});if(p.j===0||p.j===3)others.push({c:han[1][p.z],e:E.bElem(p.z),w:'시일월연'[p.j]+'지'})}
  const cnt=others.filter(o=>help(o.e)).length,need=Math.floor(others.length/2)+1
- const r={ryeong:help(mE),ji:help(dE),se:cnt>=need,mC:han[1][m.z],mE,dC:han[1][d.z],dE,others,cnt,need,kindOf,help,ruler:A.ruler,dsC:han[0][A.ds],de}
- const n=r.ryeong+r.ji+r.se
- r.lean=n>=2?'신강 쪽':n===0?'신약 쪽':r.ryeong?'중간 · 득령만 함':'중간 · 신약 쪽에 가까움'
- r.n=n
+ const r={ryeong:help(mE),ji:help(dE),se:cnt>=need,mC:han[1][m.z],mE,dC:han[1][d.z],dE,others,cnt,need,kindOf,help,dsC:han[0][A.ds],de}
+ r.n=r.ryeong+r.ji+r.se
+ r.lean=leanOf(r.n);r.leanNote=r.n===1?(r.ryeong?'득령만 함':'신약 쪽에 가까움'):''
+ // 2. 사령 기준 득령
+ const hd=E.hiddenDays(m.z),[c0,c1]=E.CUT[m.z],days=Math.max(0,A.rulerDays||0)
+ const si=days<c0?0:hd.length===3&&days<c1?1:hd.length-1
+ r.sar={hd,i:si,day:Math.floor(days)+1,s:hd[si],ok:help(hd[si].s>>1)}
+ r.sar.n=r.sar.ok+r.ji+r.se;r.sar.lean=leanOf(r.sar.n);r.sar.leanNote=r.sar.n===1?(r.sar.ok?'득령만 함':'신약 쪽에 가까움'):''
+ // 3. 통근법 (지장간 뿌리)
+ const roots=P.filter(Boolean).map(p=>({j:p.j,z:p.z,c:han[1][p.z],hs:E.hiddenDays(p.z).map(h=>({...h,kind:kindOf(h.s>>1)}))}))
+ const bi=[],in_=[]
+ for(const t of roots)for(const h of t.hs){if(h.kind==='비겁')bi.push({...h,j:t.j,zc:t.c});if(h.kind==='인성')in_.push({...h,j:t.j,zc:t.c})}
+ const mRoot=bi.some(h=>h.pos==='본기'&&h.j===2),dRoot=bi.some(h=>h.pos==='본기'&&h.j===1)
+ const rt=mRoot?{lean:'신강 쪽',say:'월지에 비겁 본기 뿌리'+(dRoot?', 일지에도 본기 뿌리':'')+' → 가장 튼튼한 뿌리'}
+  :dRoot?{lean:'중간',say:'일지에 비겁 본기 뿌리(월지에는 없음) → 튼튼하지만 월령 밖의 뿌리',note:'신강 쪽에 가까움'}
+  :bi.length?{lean:'중간',say:'비겁 뿌리는 있으나 '+(bi.some(h=>h.pos==='본기')?'연지·시지에만 있음':'여기·중기뿐임')+' → 약한 뿌리',note:'신약 쪽에 가까움'}
+  :in_.length?{lean:'신약 쪽',say:'비겁 뿌리 없음, 인성 뿌리만 있음 → 통근 없이 생조만 받음',note:'인성 생조는 있음'}
+  :{lean:'신약 쪽',say:'비겁·인성 뿌리가 모두 없음 → 무근'}
+ r.root={roots,bi,in:in_,...rt}
+ // 4. 점수제 (천간 10, 연지 10, 월지 30, 일지 15, 시지 15 · 일간 제외)
+ const items=[]
+ for(const p of P)if(p){
+  if(p.j!==1)items.push({w:'시일월연'[p.j]+'간',c:han[0][p.a],max:SCORE_W.stem,a:help(p.a>>1)?SCORE_W.stem:0,b:help(p.a>>1)?SCORE_W.stem:0,e:p.a>>1})
+  const W=SCORE_W.branch[p.j],hs=E.hiddenDays(p.z),part=hs.filter(h=>help(h.s>>1)).reduce((s,h)=>s+h.days,0)
+  items.push({w:'시일월연'[p.j]+'지',c:han[1][p.z],max:W,a:help(E.bElem(p.z))?W:0,b:Math.round(W*part/30*10)/10,e:E.bElem(p.z),part})
+ }
+ const order=['시간','시지','일지','월간','월지','연간','연지'];items.sort((x,y)=>order.indexOf(x.w)-order.indexOf(y.w))
+ const max=items.reduce((s,t)=>s+t.max,0),sum=k=>Math.round(items.reduce((s,t)=>s+t[k],0)*10)/10
+ const pl=v=>{const pc=v/max*100;return pc>=55?'신강 쪽':pc<=45?'신약 쪽':'중간'}
+ r.score={items,max,a:sum('a'),b:sum('b')};r.score.la=pl(r.score.a);r.score.lb=pl(r.score.b)
  return r
 }
-function strengthHTML(A,name){
- const r=E.strength(A),ok=v=>v?'<b class=ok>○ 얻음</b>':'<b class=no>× 못 얻음</b>',el=e=>'<span class="hz h'+e+'">'+'木火土金水'[e]+'</span>'
- const why=(c,e)=>hz(c)+'('+el(e)+')'+(r.kindOf(e)?' = 일간을 돕는 '+r.kindOf(e):' = 돕지 않음')
- return '<div class=sect><h2>'+(name?esc(name)+' · ':'')+'일간의 힘</h2><span class=tag>참고 · 간이 판정</span></div>'
-  +'<p class=hint2>일간 '+hz(r.dsC)+'('+el(r.de)+') 기준. 같은 오행(비겁)이나 일간을 생하는 오행(인성)이면 돕는다고 봅니다.</p>'
-  +'<div class=strgrid>'
-  +'<div class=stritem><div class=strh><span>득령</span>'+ok(r.ryeong)+'</div><p>월지 '+why(r.mC,r.mE)+'<br><small>월령 사령 천간 '+hz(r.ruler)+'</small></p></div>'
-  +'<div class=stritem><div class=strh><span>득지</span>'+ok(r.ji)+'</div><p>일지 '+why(r.dC,r.dE)+'</p></div>'
-  +'<div class=stritem><div class=strh><span>득세</span>'+ok(r.se)+'</div><p>나머지 '+r.others.length+'글자 중 '+r.cnt+'개가 도움 (기준 '+r.need+'개 이상)<br><small>'+r.others.map(o=>'<span class="'+(r.help(o.e)?'sh':'')+'">'+o.w+' '+hz(o.c)+'</span>').join(' ')+'</small></p></div>'
-  +'</div><p class=strlean>세 가지 중 <b>'+r.n+'</b>개 → <b>'+r.lean+'</b></p>'
-  +'<p class=relnote>간이 판정입니다. 월령을 얼마나 무겁게 보는지, 지장간·합화·12운성을 어떻게 셈하는지에 따라 학파마다 결론이 다릅니다.</p>'
+const strengthRows=r=>[
+ ['간이법 · 본기 기준','득령 '+(r.ryeong?'○':'×')+' · 득지 '+(r.ji?'○':'×')+' · 득세 '+(r.se?'○':'×'),r.lean,r.leanNote],
+ ['간이법 · 사령 기준 득령','사령 '+r.sar.s.c+'('+r.sar.s.pos+') → 득령 '+(r.sar.ok?'○':'×')+' · 득지·득세는 위와 같음',r.sar.lean,r.sar.leanNote],
+ ['통근법 · 지장간 뿌리',r.root.say,r.root.lean,r.root.note||''],
+ ['점수제 · 대표 오행',fmtScore(r.score.a,r.score.max),r.score.la,''],
+ ['점수제 · 지장간 일수',fmtScore(r.score.b,r.score.max),r.score.lb,'']]
+const fmtScore=(v,max)=>max===100?'100점 중 '+v+'점':max+'점 만점 중 '+v+'점 (100점 환산 '+Math.round(v/max*100)+'점)'
+const leanChip=(l,note)=>'<b class="lean '+LEAN_CLS[l]+'">'+l+'</b>'+(note?'<small class=leannote>'+note+'</small>':'')
+const ELN='木火土金水'
+function saryeongSvg(r){
+ const W=320,x0=10,u=(W-20)/30,S=r.sar,cls=k=>k==='비겁'?['#1f6f50','#fff']:k==='인성'?['#cfe6d7','#16503a']:['#eceee9','#3d4a44']
+ let x=x0,g=''
+ S.hd.forEach((h,i)=>{const w=h.days*u,[bg,fg]=cls(r.kindOf(h.s>>1))
+  g+='<rect x="'+(x+.5)+'" y="18" width="'+(w-1)+'" height="30" rx="4" fill="'+bg+'"'+(i===S.i?' stroke="#c2412f" stroke-width="2"':'')+'/>'
+  g+='<text x="'+(x+w/2)+'" y="'+(w<40?37:31)+'" text-anchor="middle" font-size="'+(w<40?11:12.5)+'" font-weight="700" fill="'+fg+'">'+h.c+(w<40?'':' '+h.pos)+'</text>'
+  if(w>=40)g+='<text x="'+(x+w/2)+'" y="44" text-anchor="middle" font-size="10" fill="'+fg+'">'+h.days+'일</text>'
+  x+=w})
+ const mx=x0+Math.min(S.day-.5,29.8)*u
+ g+='<path d="M'+(mx-5)+' 6 L'+(mx+5)+' 6 L'+mx+' 15 Z" fill="#c2412f"/><text x="'+Math.min(Math.max(mx,30),W-30)+'" y="63" text-anchor="middle" font-size="11" font-weight="700" fill="#c2412f">절입 후 '+S.day+'일째</text>'
+ return '<svg class=relsvg width="'+W+'" height="68" viewBox="0 0 '+W+' 68" role=img aria-label="월지 지장간 사령 구간">'+g+'</svg>'
 }
-const strengthText=A=>{const r=E.strength(A);return '득령 '+(r.ryeong?'○':'×')+'(월지 '+r.mC+') · 득지 '+(r.ji?'○':'×')+'(일지 '+r.dC+') · 득세 '+(r.se?'○':'×')+'('+r.cnt+'/'+r.others.length+') → 간이 판정 '+r.lean}
+function strengthHTML(A,name,open=true){
+ const r=E.strength(A),ok=v=>v?'<b class=ok>○ 얻음</b>':'<b class=no>× 못 얻음</b>',el=e=>'<span class="hz h'+e+'">'+ELN[e]+'</span>'
+ const why=(c,e)=>hz(c)+'('+el(e)+')'+(r.kindOf(e)?' = 일간을 돕는 '+r.kindOf(e):' = 돕지 않음')
+ const det=(t,body)=>'<details class=strdet'+(open?' open':'')+'><summary>'+t+'</summary>'+body+'</details>'
+ const hkind=k=>k==='비겁'?'kb':k==='인성'?'ki':''
+ const rootGrid='<div class=rootgrid>'+[0,1,2,3].map(j=>{const t=r.root.roots.find(x=>x.j===j)
+  return '<div class=rootcol><div class=rooth>'+'시일월연'[j]+'지 '+(t?hz(t.c):'–')+'</div>'+(t?t.hs.map(h=>'<div class="rootc '+hkind(h.kind)+'"><b>'+hz(h.c)+'</b><small>'+h.pos+' '+h.days+'일'+(h.kind?' · '+h.kind:'')+'</small></div>').join(''):'<div class=rootc><small>시간 모름</small></div>')+'</div>'}).join('')+'</div>'
+ const S=r.score,bar=v=>'<div class=scwrap><small>'+fmtScore(v,S.max)+'</small><div class=scbar><i style="width:'+(v/S.max*100)+'%"></i><em></em></div></div>'
+ const scTable='<table class=sctab><thead><tr><th>자리</th><th>글자</th><th>배점</th><th>대표 오행</th><th>지장간 일수</th></tr></thead><tbody>'
+  +S.items.map(t=>'<tr><td>'+t.w+'</td><td>'+hz(t.c)+'</td><td>'+t.max+'</td><td class="'+(t.a?'kb':'')+'">'+t.a+'</td><td class="'+(t.b?'kb':'')+'">'+t.b+(t.part!=null&&t.part>0&&t.part<30?'<small> ('+t.part+'/30일)</small>':'')+'</td></tr>').join('')
+  +'<tr class=sum><td colspan=2>합계</td><td>'+S.max+'</td><td>'+S.a+'</td><td>'+S.b+'</td></tr></tbody></table>'
+ return '<div class=sect><h2>'+(name?esc(name)+' · ':'')+'일간의 힘</h2><span class=tag>참고 · 학파별</span></div>'
+  +'<p class=hint2>일간 '+hz(r.dsC)+'('+el(r.de)+') 기준. 같은 오행(비겁)이나 일간을 생하는 오행(인성)이면 돕는다고 봅니다.</p>'
+  +'<table class=strsum><tbody>'+strengthRows(r).map(([m,how,l,n])=>'<tr><th>'+m+'</th><td>'+hz(how)+'</td><td>'+leanChip(l,n)+'</td></tr>').join('')+'</tbody></table>'
+  +det('① 간이법 · 득령·득지·득세 (지지 본기 오행만)','<div class=strgrid>'
+   +'<div class=stritem><div class=strh><span>득령</span>'+ok(r.ryeong)+'</div><p>월지 '+why(r.mC,r.mE)+'</p></div>'
+   +'<div class=stritem><div class=strh><span>득지</span>'+ok(r.ji)+'</div><p>일지 '+why(r.dC,r.dE)+'</p></div>'
+   +'<div class=stritem><div class=strh><span>득세</span>'+ok(r.se)+'</div><p>나머지 '+r.others.length+'글자 중 '+r.cnt+'개가 도움 (기준 '+r.need+'개 이상)<br><small>'+r.others.map(o=>'<span class="'+(r.help(o.e)?'sh':'')+'">'+o.w+' '+hz(o.c)+'</span>').join(' ')+'</small></p></div>'
+   +'</div><p class=relnote>셋 중 2개 이상이면 신강 쪽, 0개면 신약 쪽, 1개면 중간으로 봅니다.</p>')
+  +det('② 사령 기준 득령 (월지 지장간 중 그날 맡은 천간)',saryeongSvg(r)
+   +'<p class=strp>월지 '+hz(r.mC)+'의 지장간을 절입 뒤 날짜로 나눕니다. 태어난 날은 '+r.sar.day+'일째라 <b>'+hz(r.sar.s.c)+'('+r.sar.s.pos+')</b>이 사령합니다. '+hz(r.sar.s.c)+'('+el(r.sar.s.s>>1)+')'+(r.sar.ok?'은 일간을 돕는 '+r.kindOf(r.sar.s.s>>1)+' → 득령 ○':'은 일간을 돕지 않음 → 득령 ×')+'</p>'
+   +'<p class=relnote>자평진전 계열처럼 월령의 당령 천간을 중시하는 견해입니다. 사령 일수 배분(여기·중기·본기)은 책마다 조금씩 다릅니다. 여기서는 이 프로그램의 월령 표를 따릅니다.</p>')
+  +det('③ 통근법 · 지장간 뿌리 (적천수 계열)',rootGrid
+   +'<p class=strp>'+hz(r.root.say)+'</p>'
+   +'<p class=relnote>천간은 지지 속에 같은 오행(비겁)이 숨어 있어야 뿌리를 내린다고 봅니다. 본기 뿌리를 가장 강하게, 여기·중기 뿌리는 약하게 칩니다. 인성은 뿌리가 아니라 생조로 보는 견해와, 뿌리에 넣는 견해가 함께 있습니다. 여기서는 월지 본기 뿌리면 신강 쪽, 일지 본기 뿌리만 있으면 중간(신강 쪽에 가까움), 여기·중기나 연지·시지 뿌리뿐이면 중간(신약 쪽에 가까움), 비겁 뿌리가 없으면 신약 쪽으로 표시했습니다. <span class="rootc kb mini">비겁</span> <span class="rootc ki mini">인성</span></p>')
+  +det('④ 점수제 (천간 10 · 연지 10 · 월지 30 · 일지 15 · 시지 15)','<div class=scrow><b>대표 오행</b>'+bar(S.a)+leanChip(S.la)+'</div><div class=scrow><b>지장간 일수</b>'+bar(S.b)+leanChip(S.lb)+'</div>'+scTable
+   +'<p class=relnote>일간을 뺀 7글자에 100점을 나눠, 일간을 돕는 글자의 점수를 더합니다. 지장간 일수 방식은 지지 배점을 돕는 지장간의 일수 비율(30일 기준)만큼만 줍니다. 55점 이상이면 신강 쪽, 45점 이하면 신약 쪽, 그 사이는 중간으로 표시했습니다.'+(S.max<100?' 시간을 몰라 시간·시지 25점을 빼고 '+S.max+'점 만점을 100점으로 환산했습니다.':'')+' 원국만 볼 때는 합·충에 따른 변화를 점수에 넣지 않습니다. 배점과 기준선은 학파·책마다 다릅니다.</p>')
+  +'<p class=relnote>방법마다 결론이 다를 수 있습니다. 신강·신약은 용신을 정하기 위한 중간 판단이고, 학파마다 무게를 두는 곳(월령, 뿌리, 전체 세력)이 다릅니다.</p>'
+}
+const strengthText=A=>{const r=E.strength(A);return strengthRows(r).map(([m,how,l,n])=>'- '+m+': '+how+' → '+l+(n?'('+n+')':'')).join('\n')}
 
 /* ---------- 궁합 비교 ---------- */
 const SPOUSE_NOTE='전통 해석에서는 남자에게 재성(정재·편재), 여자에게 관성(정관·편관)을 배우자 별로 봅니다.'
@@ -1262,7 +1369,7 @@ const pairCompareText=()=>{
  const [a,b]=[P[0].st,P[1].st],As=[a.A,b.A]
  return '[궁합 비교]\n'+a.name+'에게 '+b.name+' 일간 '+han[0][As[1].ds]+' = '+E.star(As[0].ds,As[1].ds)+'\n'+b.name+'에게 '+a.name+' 일간 '+han[0][As[0].ds]+' = '+E.star(As[1].ds,As[0].ds)
   +'\n오행 '+a.name+' '+As[0].counts.map((v,j)=>'木火土金水'[j]+v).join(' ')+' / '+b.name+' '+As[1].counts.map((v,j)=>'木火土金水'[j]+v).join(' ')
-  +'\n일간의 힘 '+a.name+': '+strengthText(As[0])+'\n일간의 힘 '+b.name+': '+strengthText(As[1])
+  +'\n[일간의 힘 · '+a.name+']\n'+strengthText(As[0])+'\n[일간의 힘 · '+b.name+']\n'+strengthText(As[1])
 }
 /** 두 사람 대운을 같은 연도 축에 나란히 (올해 기준 앞 20년 ~ 뒤 40년) */
 function daeunTimeline(){
@@ -1306,8 +1413,8 @@ function buildPrompt(){
  }else{
   const st=aiTarget.st
   task=kind==='luck'?'이 사람의 운 흐름을 풀이해라. 순서: 1) 지금 대운의 성격과 원국과의 작용 2) 올해 세운과 원국·대운과의 작용 3) 앞으로 3년 흐름 4) 유의할 점.'
-   :'이 사람의 원국을 종합 풀이해라. 순서: 1) 일간과 일간의 힘(득령·득지·득세) 2) 오행·십성 분포 3) 간지 작용과 암합 4) 신살은 참고로만 5) 대운 흐름 요약.'
-  data=st.clip+'\n[일간의 힘] '+strengthText(st.A)
+   :'이 사람의 원국을 종합 풀이해라. 순서: 1) 일간과 일간의 힘(학파별 판정을 비교) 2) 오행·십성 분포 3) 간지 작용과 암합 4) 신살은 참고로만 5) 대운 흐름 요약.'
+  data=st.clip+'\n[일간의 힘 · 학파별 간이 판정]\n'+strengthText(st.A)
  }
  $('aiText').value='[역할]\n너는 명리학(사주) 해석을 돕는 상담가다.\n\n[규칙]\n'+rules.map(r=>'- '+r).join('\n')+'\n\n[요청 · '+AI_KIND[kind]+']\n'+task+'\n\n[계산 결과]\n'+data
  $('aiCount').textContent=$('aiText').value.length.toLocaleString()+'자'
