@@ -88,7 +88,7 @@ input[type=checkbox]{accent-color:#24594a;width:17px;height:17px}
 .pillgrid label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px;color:#2f4840}
 .pillgrid select{width:100%;text-align:left;font:600 16px var(--sans);padding:9px 8px}
 .bypillar .hint2{margin-top:8px}
-.res.pmode .steppers,.res.pmode .restore{visibility:hidden}
+.pmode .steppers,.pmode .restore{visibility:hidden}
 @media(max-width:480px){.pillgrid{grid-template-columns:1fr;gap:6px}.pillgrid label{flex-direction:row;align-items:center;gap:10px}.pillgrid label select{flex:1}}
 .ownmemo{font-size:14.5px;color:#5a4a1e;background:#fbf3dc;border-radius:8px;padding:5px 10px;margin:4px 0 2px;width:max-content;max-width:100%}
 .found{margin:8px 0 4px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px}
@@ -471,6 +471,58 @@ body.locked #shell{display:none}body:not(.locked) .gate{display:none}
 }
 @media(max-width:560px){.strgrid{grid-template-columns:1fr}.pstar{font-size:19px}.strsum tr{display:grid;grid-template-columns:1fr auto;border-bottom:1px solid #edf0ea}.strsum tr:last-child{border-bottom:none}.strsum th{grid-column:1/-1;width:auto;border-bottom:none;padding:7px 9px 0;background:none;font-size:13.5px}.strsum td{border-bottom:none;font-size:13.5px;padding:3px 9px 8px}.strsum td:last-child{width:auto;align-self:center}.strsum{background:#fff}.lean{font-size:12.5px;padding:3px 7px}.rootc b{font-size:16px}.rootc small{font-size:10.5px}}
 @media(max-width:380px){header nav button.favopen{font-size:0}header nav button.favopen::before{content:'★';font-size:16px}}
+/* ================= PC 화면 (1100px 이상) =================
+   휴대폰·태블릿은 그대로 두고, 넓은 화면에서만 3면 분할:
+   [입력 사이드바 · 접기 가능 · 시주 조정 포함] [원국(고정)] [대운·세운·간지 작용 등(스크롤)]
+   궁합은 사이드바 + 두 사람 나란히(기존 흐름) */
+#form .sidetop,#form .sidehour{display:none}
+.strip button .lhid{display:none}
+@media(min-width:1100px){
+ main,header{width:min(1680px,96%)}
+ .hero{display:none}
+ .modebar{margin:14px 0 14px}
+ #app,#app.mode-duo{display:grid;grid-template-columns:262px minmax(0,1fr);gap:14px;align-items:start}
+ #app.side-off{grid-template-columns:44px minmax(0,1fr)}
+ #form{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;padding:12px 12px 14px;scrollbar-width:thin;font-size:14px}
+ /* 사이드바를 좁게: 입력칸·단추를 조금 작게 */
+ #form input,#form select{font-size:14.5px;padding-top:7px;padding-bottom:7px}
+ #form .tabs button{padding:7px 4px;font-size:13.5px}
+ #form .namerow .label{font-size:13px}
+ #form .go{padding:12px;font-size:15px}
+ #form .row>h2{font-size:17px;white-space:nowrap}.mode-duo #form .row>small{display:none}
+ .sidehour .hourbar{padding:6px}.sidehour .hourbar button{min-height:32px;font-size:13px;padding:3px 6px}.sidehour .hourread b{font-size:15px}.sidehour .hourread>span{font-size:12.5px}
+ #form .sidetop{display:flex;justify-content:flex-end;margin:-4px 0 8px}
+ .sidetoggle{border:1px solid #d6ddd5;background:#fff;border-radius:8px;padding:5px 10px;font-size:13px;font-weight:700;color:#3f5048}
+ .side-off #form{padding:10px 6px;overflow:visible}
+ .side-off #form>*:not(.sidetop){display:none!important}
+ .side-off #form .sidetop{margin:0;justify-content:center}.side-off .sidetoggle{padding:8px 0;width:32px}
+ #form .sidehour{display:block}#form .sidehour:empty{display:none}
+ .sidehour .hourwrap{margin:0 0 14px}
+ .sidehour .hourbar{flex-wrap:wrap;gap:8px}
+ .sidehour .steppers{grid-template-columns:1fr 1fr;width:100%}
+ .sidehour .hourread{flex:1 1 60%}
+ /* 혼자 보기: 원국 카드 안을 두 칸으로 */
+ #app.mode-solo .res.p0{display:grid;grid-template-columns:minmax(360px,1fr) minmax(400px,1.15fr);column-gap:34px;align-items:start;padding:16px 20px}
+ #app.mode-solo .res.p0>.reshead{grid-column:1/-1}
+ #app.mode-solo .res.p0>.hourwrap{grid-column:1/-1}
+ #app.mode-solo .res.p0>.output{grid-column:1;grid-row:span 6;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;scrollbar-width:thin;padding-right:4px}
+ #app.mode-solo .res.p0>.luckbox,#app.mode-solo .res.p0>.relbox,#app.mode-solo .res.p0>.ambox,#app.mode-solo .res.p0>.strbox{grid-column:2;border-left:1px solid var(--line);padding-left:30px;margin-top:0;min-width:0}
+ #app.mode-solo .res.p0>.luckbox{border-top:none;padding-top:2px}
+ #app.mode-solo .res.p0>.relbox,#app.mode-solo .res.p0>.ambox,#app.mode-solo .res.p0>.strbox{padding-top:16px;margin-top:0}
+ #app.mode-solo .res.p0>.luckbox:empty+.relbox{border-top:none}
+ .strip button .lhid{display:block;font:700 14px/1.3 var(--serif);letter-spacing:.06em;margin:3px 0 0;color:#4f5f57}
+ .strip button .lhid span{display:inline;background:none;font:inherit;margin:0;border-radius:0;padding:0}
+ .strip button .lhid::before{content:'지장간';display:block;font:500 10.5px var(--sans);color:#7a867f;letter-spacing:0}
+ /* 궁합: 입력은 사이드바에 한 줄로, 결과는 넓게 */
+ .mode-duo #forms{grid-template-columns:1fr;gap:10px}
+ .mode-duo #results{margin-top:0;padding:18px 22px;column-gap:46px}
+ .mode-duo .res.p1>.output,.mode-duo .res.p1>.hourwrap,.mode-duo .res.p1>.luckbox,.mode-duo .res.p1>.reshead{position:relative}
+ .mode-duo .res.p1>.output::before,.mode-duo .res.p1>.luckbox::before{content:'';position:absolute;left:-23px;top:0;bottom:0;border-left:1px solid var(--line)}
+ .mode-duo .reshead h2{font-size:18px}
+ .mode-duo .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.mode-duo .mini{padding:5px 10px;font-size:13px}
+ .mode-duo .output .sub{font-size:13.5px}
+}
+@media(min-width:1500px){#app,#app.mode-duo{grid-template-columns:284px minmax(0,1fr)}}
 </style>
 
 <body class=locked>
@@ -495,6 +547,7 @@ body.locked #shell{display:none}body:not(.locked) .gate{display:none}
 <div class=modebar role=group aria-label=보기 방식><button type=button id=modeSolo>혼자 보기</button><button type=button id=modeDuo>궁합 보기</button></div>
 <div id=app class=layout>
 <form id=form novalidate autocomplete=off>
+<div class=sidetop><button type=button id=sideToggle class=sidetoggle>◀ 입력 접기</button></div><div id=sideHour class=sidehour></div>
 <div id=forms></div>
 <details id=settings><summary>시간 보정 및 계산 설정</summary><label for=rule>대운 시작 기준</label><select id=rule><option value="1" selected>세는나이 · 대운수 반올림</option><option value="0">절입 시차로 교운일 추정</option></select>
 <label for=sal>12신살 기준</label><select id=sal><option value="0">연지 기준 · 연주는 일지 기준</option><option value="1">연지 기준</option><option value="2">일지 기준</option></select>
@@ -640,7 +693,7 @@ function personForm(i){const k=x=>'p'+i+'_'+x;return `<div class="person p${i}" 
 <div class=error id=${k('error')} role=alert></div></div>`}
 function personResult(i){const k=x=>'p'+i+'_'+x;return `<article class="res p${i}" id=${k('res')}>
 <div class=reshead><h2 id=${k('title')}>사주 원국</h2><div class=acts><button type=button class="mini fav" id=${k('fav')} disabled aria-pressed=false>☆ 보관</button><button type=button class=mini id=${k('png1')} disabled>원국 PNG</button><button type=button class=mini id=${k('png2')} disabled>대운 PNG</button><button type=button class=mini id=${k('copy')} disabled>결과 복사</button><button type=button class="mini ai" id=${k('ai')} disabled>AI 프롬프트</button></div></div>
-<div class=hourwrap><div class=hourbar role=group aria-label="시주 조정"><div class=steppers><button id=${k('later')} type=button disabled aria-label="다음 시주, 2시간 증가">▲ <span>+2시간</span></button><button id=${k('earlier')} type=button disabled aria-label="이전 시주, 2시간 감소">▼ <span>−2시간</span></button></div>
+<div class=hourwrap id=${k('hw')}><div class=hourbar role=group aria-label="시주 조정"><div class=steppers><button id=${k('later')} type=button disabled aria-label="다음 시주, 2시간 증가">▲ <span>+2시간</span></button><button id=${k('earlier')} type=button disabled aria-label="이전 시주, 2시간 감소">▼ <span>−2시간</span></button></div>
 <div class=hourread aria-live=polite><b id=${k('hourName')}></b><span id=${k('hourTime')}></span></div><button id=${k('restore')} class=restore type=button disabled>원래 시간</button></div>
 <div class=stepError id=${k('stepError')} role=alert></div></div>
 <div class=output id=${k('output')} aria-live=polite><p class=empty>출생 정보를 넣고<br>원국 만들기를 누르세요.</p></div>
@@ -878,7 +931,7 @@ function resetResult(p,msg){
  q('luck').innerHTML='';q('rel').innerHTML='';q('am').innerHTML='';q('str').innerHTML='';q('title').textContent='사주 원국';q('hourName').textContent='';q('hourTime').textContent='';q('stepError').textContent=''
  for(const id of ['fav','png1','png2','copy','ai','later','earlier','restore'])q(id).disabled=true
  Object.assign(p.st,{ok:false,stale:false,clip:'',name:'',rec:null,A:null,sel:null,originalWall:undefined,originalUnknown:undefined})
- q('res').classList.remove('stale','pmode')
+ q('res').classList.remove('stale','pmode');q('hw').classList.remove('pmode')
  updateFavBtn(p);renderDuo()
 }
 
@@ -890,8 +943,20 @@ function setMode(m){
  $('heroTitle').textContent=m==='solo'?'나의 사주팔자':'두 사람 궁합 보기'
  $('heroText').textContent=m==='solo'?'태어난 날짜와 시간으로 네 기둥을 확인하세요.':'두 사람의 원국과 대운을 나란히 비교하세요.'
  $('logStatus').textContent=''
- renderDuo()
+ renderDuo();placeHour()
 }
+/* ---------- PC 화면: 왼쪽 입력 사이드바(접기) · 가운데 원국 · 오른쪽 대운·세운 ---------- */
+const wideMQ=matchMedia('(min-width:1100px)')
+/** PC 혼자 보기에서는 시주 조정 상자를 사이드바로 옮기고, 휴대폰·궁합에서는 원국 카드로 되돌린다 */
+function placeHour(){
+ const hw=P[0].q('hw'),side=$('sideHour')
+ if(wideMQ.matches&&mode==='solo'){if(hw.parentElement!==side)side.append(hw)}
+ else if(hw.parentElement===side)P[0].q('res').querySelector('.reshead').after(hw)
+}
+wideMQ.addEventListener('change',placeHour)
+function setSide(off){$('app').classList.toggle('side-off',off);$('sideToggle').textContent=off?'▶':'◀ 입력 접기';$('sideToggle').setAttribute('aria-label',off?'입력 펼치기':'입력 접기');$('sideToggle').title=off?'입력 펼치기':'입력 접기';try{localStorage.setItem('saju.side',off?'off':'')}catch{}}
+$('sideToggle').onclick=()=>setSide(!$('app').classList.contains('side-off'))
+try{if(localStorage.getItem('saju.side')==='off')setSide(true)}catch{}
 $('modeSolo').onclick=()=>setMode('solo');$('modeDuo').onclick=()=>setMode('duo')
 setMode('solo')
 const syncYaja=()=>$('yaja').disabled=$('roll').value!=='0'
@@ -928,7 +993,7 @@ function findDates(target){
 }
 function luckCard(A,n,key,label,sub,on,live){
  const a=mod(n,10),b=mod(n,12),glyph=(r,x,e)=>'<span class="'+kinds[e]+'">'+han[r][x]+'<i>'+kor[r][x]+'</i></span>'
- return '<button type=button data-key="'+key+'" aria-pressed="'+on+'" class="'+(live?'now':'')+'"><b>'+label+'</b><small>'+sub+'</small>'+A.star(a)+glyph(0,a,a>>1)+glyph(1,b,E.bElem(b))+A.branchStar(b)+'<small>'+A.stage(b)+'</small>'+luckDots(E.luckRel(n,A.P))+'</button>'
+ return '<button type=button data-key="'+key+'" aria-pressed="'+on+'" class="'+(live?'now':'')+'"><b>'+label+'</b><small>'+sub+'</small>'+A.star(a)+glyph(0,a,a>>1)+glyph(1,b,E.bElem(b))+A.branchStar(b)+'<small>'+A.stage(b)+'</small><small class=lhid>'+hz(E.hiddenDays(b).map(h=>h.c).join(''))+'</small>'+luckDots(E.luckRel(n,A.P))+'</button>'
 }
 /** 생년월일을 모를 때: 대운은 순서만, 세운은 올해 앞뒤 */
 function renderLuckPillar(p,A,month,forward){
@@ -991,7 +1056,7 @@ function runPillar(p,check){
  for(const id of ['later','earlier','restore'])q(id).disabled=true
  q('stepError').textContent=''
  for(const id of ['fav','png1','png2','copy','ai'])q(id).disabled=false
- st.ok=true;st.stale=false;q('res').classList.remove('stale');q('res').classList.add('pmode')
+ st.ok=true;st.stale=false;q('res').classList.remove('stale');q('res').classList.add('pmode');q('hw').classList.add('pmode')
  st.rec={raw:JSON.stringify({mode:'pillar',sex:st.sex,yp,mp,dp,hp}),name,sex:SEX[st.sex],input:inputText,solar:foundText,lunar:'',place:'',settings:'원국 직접 입력',pillarMode:true,
   hourP:pair(hp),dayP:pair(dp),monthP:pair(mp),yearP:pair(yp),ohaeng,daeun:luck.intro,daeunList:luck.list,warn:'',text:st.clip,memo}
  updateFavBtn(p)
@@ -1092,7 +1157,7 @@ function run(p,step=0,check=false){
  q('restore').disabled=wall===st.originalWall
  q('stepError').textContent=''
  for(const id of ['fav','png1','png2','copy','ai'])q(id).disabled=false
- st.ok=true;st.stale=false;q('res').classList.remove('stale','pmode')
+ st.ok=true;st.stale=false;q('res').classList.remove('stale','pmode');q('hw').classList.remove('pmode')
  const raw=JSON.stringify({sex:st.sex,lunar,leap:q('leap').checked,y,m,d,unknown,h:unknown?'':h,mi:unknown?'':mi,loc:q('loc').value,lon:q('lon').value})
  st.rec={raw,name,sex:SEX[st.sex],input:inputText,solar:solarText,lunar:lunarText,place:placeText,settings:settingText,
   hourP:pair(pillars[0]),dayP:pair(pillars[1]),monthP:pair(pillars[2]),yearP:pair(pillars[3]),ohaeng,daeun:luck.intro,daeunList:luck.list,warn:warn.join(' / '),text:st.clip,memo}
@@ -1932,6 +1997,7 @@ $('form').onsubmit=async e=>{
  for(const p of ps)recs.push(run(p))
  renderDuo()
  if(innerWidth<=720)$('results').scrollIntoView({behavior:'smooth'})
+ if(wideMQ.matches&&mode==='solo')$('form').scrollTo({top:0,behavior:'smooth'})   // PC: 사이드바 맨 위 시주 조정 상자가 보이게
  const now=new Date(),gid=mode==='duo'?'G'+now.getFullYear()%100+pad(now.getMonth()+1)+pad(now.getDate())+pad(now.getHours())+pad(now.getMinutes())+pad(now.getSeconds()):''
  const device=(navigator.userAgent.match(/iPhone|iPad|Android|Macintosh|Windows|Linux/)||['기타'])[0]
  const rows=recs.map(r=>({...r,mode:mode==='duo'?'궁합':'혼자',pair:gid,device}))
