@@ -125,10 +125,13 @@ summary{cursor:pointer}
 .stepError{color:#9c402f;font-size:13.5px;margin-top:4px}.stepError:empty{display:none}
 .output .empty{color:var(--faint);font-size:15px;margin:28px 0;text-align:center}
 .who{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
-.who b{font:700 22px var(--serif)}
+.who b{font:700 25px var(--serif)}
+.who .age{font:700 19px var(--serif);color:#2f4840}.who .age:empty{display:none}
+.who .sx{font-size:16px;font-weight:700}
 .who span{font-size:14px}
 .m{color:#295477}.f{color:var(--accent)}
 .output .sub{color:var(--mut);font-size:14px;line-height:1.6;word-break:keep-all}
+.output .sub small{font-size:12.5px}
 .term{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;background:#f5f5ef;padding:10px 14px;border-radius:10px;margin-top:14px;font-size:14px}
 .term b{margin-right:6px}
 
@@ -136,7 +139,7 @@ summary{cursor:pointer}
 .chart{margin:14px 0 6px;container-type:inline-size}
 .book{width:100%;border-collapse:collapse;table-layout:fixed;text-align:center;font-size:clamp(15px,5cqw,20px);font-weight:500;color:#1d332c;letter-spacing:-.03em;line-height:1.5;background:#fff}
 .book td{padding:5px 0;border-bottom:1px solid #e2e7e1;overflow-wrap:anywhere;word-break:keep-all}
-.book .cap td{background:#edf2ed;padding:8px 0;font-weight:700;line-height:1.3}
+.book .cap td{background:#edf2ed;padding:5px 0;font-weight:700;line-height:1.3;font-size:.82em}
 .book .cap td:nth-child(2){background:#dcebe2;color:#175441}
 .book .cap td:first-child{border-radius:10px 0 0 0}.book .cap td:last-child{border-radius:0 10px 0 0}
 .book .cap small{display:block;font-size:.78em;font-weight:600;color:#53645c;font-family:var(--sans)}
@@ -159,7 +162,15 @@ summary{cursor:pointer}
 .book .blue td{color:#1f4f7a;font-weight:700;vertical-align:top;padding-bottom:10px;word-break:keep-all}
 .switches{display:flex;justify-content:space-around;align-items:center;flex-wrap:wrap;gap:4px 10px;padding:8px 0}
 .switches label{font-size:14px;font-weight:500;font-family:var(--sans);cursor:pointer;gap:5px}
-.hide0 .f0,.hide1 .f1,.hide2 .f2,.hide3 .f3{display:none}
+.hide1 .f1,.hide2 .f2,.hide3 .f3{display:none}
+/* 지장간: 기본은 한자 한 줄, '지장간 십성'을 켜면 십성까지 */
+.roots .rootdetail,.hide0 .roots .rootdetail{display:none}.roots .rootsimple{display:block}
+.chart:not(.hide0) .roots .rootdetail,#duoBoard:not(.hide0) .roots .rootdetail{display:block}.chart:not(.hide0) .roots .rootsimple,#duoBoard:not(.hide0) .roots .rootsimple{display:none}
+.roots .rootsimple{font:700 1.12em var(--serif);letter-spacing:.08em;white-space:nowrap}
+.roots .rootdetail>span{display:block;line-height:1.75;white-space:nowrap}
+.mode-duo .who .age{font-size:15px}
+.roots .rootdetail i{font-style:normal;font-size:.86em;color:#4f5f57;margin-left:3px}
+.duo .roots .rootdetail span{display:block;white-space:nowrap}
 .tfnote{font-size:13px;color:#3f5048;margin:6px 0 0}
 
 /* 오행 막대 */
@@ -273,7 +284,7 @@ summary{cursor:pointer}
 .duo .sep{border-left:2px solid #c8d6cd}
 .duo .dn th{font:700 1.12em var(--serif);padding:6px 2px;background:#f5f7f2}
 .duo .dn span{font:600 .8em var(--sans)}
-.duo .dl th{background:#edf2ed;font-weight:700;font-size:.92em;line-height:1.25}
+.duo .dl th{background:#edf2ed;font-weight:700;font-size:.8em;line-height:1.25;padding-top:4px;padding-bottom:4px}
 .duo .dl small{display:block;font-size:.82em;font-weight:500;color:#53645c}
 .duo .me{color:#166447}
 .duo .sqrow td{border:0;padding:2px 1px}
@@ -480,7 +491,9 @@ body.locked #shell{display:none}body:not(.locked) .gate{display:none}
 @media(min-width:1100px){
  main,header{width:min(1680px,96%)}
  .hero{display:none}
- .modebar{margin:14px 0 14px}
+ header .modebar{margin:0 auto 0 28px;width:280px;padding:3px;border-radius:10px}
+ header .modebar button{padding:6px;font-size:14px}
+ main>#app{margin-top:14px}
  #app,#app.mode-duo{display:grid;grid-template-columns:262px minmax(0,1fr);gap:14px;align-items:start}
  #app.side-off{grid-template-columns:44px minmax(0,1fr)}
  #form{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;padding:12px 12px 14px;scrollbar-width:thin;font-size:14px}
@@ -601,7 +614,8 @@ const names='소한 입춘 경칩 청명 입하 망종 소서 입추 백로 한�
 const zone=utc=>(zones.findLast(z=>z[0]<=utc)?.[1]??540),stamp=t=>new Date(base+Math.floor(t)*60000).toISOString().slice(0,16).replace('T',' '),pdf=terms.map((t,i)=>t-(delta[i-12]||0))
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const SEX=['남자','여자']
-const viewFlags=[true,true,true,true]
+const SWITCH_NAMES=['지장간 십성','신살','12운성','형충회합']
+const viewFlags=[false,false,false,true]   // [지장간 십성, 신살, 12운성, 형충회합] · 십성 줄은 항상 보인다
 
 /* ---------- 저장소·서버 ---------- */
 // 비밀번호는 저장하지 않는다. 서버가 발급한 만료 토큰만 보관한다.
@@ -898,18 +912,18 @@ function renderDuo(){
  const sq=(p,r,k)=>{const x=r?p.z:p.a,e=r?E.bElem(x):x>>1;return '<span class="dq e'+e+'" data-fk="'+k+'" data-fj="'+p.j+'" data-fr="'+r+'">'+han[r][x]+'</span>'}
  let h='<table class=duo aria-label="두 사람 원국 비교"><colgroup>'+'<col>'.repeat(8)+'</colgroup><thead>'
  h+='<tr class=dn>'+[0,1].map(k=>'<th colspan=4'+(k?' class=sep':'')+'><b>'+esc(P[k].st.name)+'</b> <span class='+(P[k].st.sex?'f':'m')+'>'+SEX[P[k].st.sex]+'</span></th>').join('')+'</tr>'
- h+='<tr class=dl>'+[0,1].map(k=>As[k].P.map((p,j)=>'<th'+sep(k,j)+'>'+'시일월연'[j]+'<small>'+(p?kor[0][p.a]+kor[1][p.z]:'')+'</small></th>').join('')).join('')+'</tr></thead><tbody>'
+ h+='<tr class=dl>'+[0,1].map(k=>As[k].P.map((p,j)=>'<th'+sep(k,j)+'>'+'시일월연'[j]+'</th>').join('')).join('')+'</tr></thead><tbody>'
  h+=row((p,A)=>p.j===1?'<b class=me>나</b>':A.star(p.a),'f0')
  h+=row((p,A,k)=>sq(p,0,k),'sqrow')
  h+=row((p,A,k)=>sq(p,1,k),'sqrow')
  h+=row((p,A)=>A.branchStar(p.z),'f0')
  h+='<tr class=focusrow><td colspan=8><div class=focusviz></div></td></tr>'
- h+=row(p=>hz(E.roots(p.z).filter(Boolean).map(c=>han[0][kor[0].indexOf(c)]).join('')),'roots')
+ h+=row((p,A)=>'<div class=rootsimple>'+hz(E.roots(p.z).filter(Boolean).map(c=>han[0][kor[0].indexOf(c)]).join(''))+'</div><div class=rootdetail>'+E.roots(p.z).filter(Boolean).map(c=>'<span>'+hz(han[0][kor[0].indexOf(c)])+'<i>'+A.star(kor[0].indexOf(c))+'</i></span>').join('')+'</div>','roots')
  h+=row((p,A)=>A.stage(p.z),'f2')
  h+=row((p,A)=>A.sal(p.z,p.j),'f1')
  h+=row((p,A)=>E.signs(A.ds,p.a,p.z,A.noble).map(x=>x.replace(/귀인$|살$/,'')).join('<br>')||'–','f1 sg')
  h+='<tr class=ohrow>'+As.map((A,k)=>'<td colspan=4'+(k?' class=sep':'')+'>'+ohBar(A.counts)+'</td>').join('')+'</tr>'
- h+='<tr class=switchrow><td colspan=8><div class=switches>'+['십성','신살','12운성','형충회합'].map((name,j)=>'<label><input type=checkbox data-flag="'+j+'" '+(viewFlags[j]?'checked':'')+'>'+name+'</label>').join('')+'</div></td></tr>'
+ h+='<tr class=switchrow><td colspan=8><div class=switches>'+SWITCH_NAMES.map((name,j)=>'<label><input type=checkbox data-flag="'+j+'" '+(viewFlags[j]?'checked':'')+'>'+name+'</label>').join('')+'</div></td></tr>'
  h+='</tbody></table>'
  box.innerHTML='<div class=sect><h2>두 사람 원국</h2><span class=tag>나란히 비교</span></div><div class=duoWrap>'+h+'</div><p class=tfnote>신살 줄은 이름을 줄여 씁니다(예: 천을 = 천을귀인).</p>'
  box.onchange=e=>{if(!e.target.dataset.flag)return;viewFlags[Number(e.target.dataset.flag)]=e.target.checked;applyFlags()}
@@ -953,7 +967,11 @@ function placeHour(){
  if(wideMQ.matches&&mode==='solo'){if(hw.parentElement!==side)side.append(hw)}
  else if(hw.parentElement===side)P[0].q('res').querySelector('.reshead').after(hw)
 }
-wideMQ.addEventListener('change',placeHour)
+/** PC에서는 '혼자 보기·궁합 보기'를 맨 윗줄(머리)로 올린다 */
+function placeModebar(){const mb=document.querySelector('.modebar'),hd=document.querySelector('header'),nav=hd.querySelector('nav')
+ if(wideMQ.matches){if(mb.parentElement!==hd)hd.insertBefore(mb,nav)}else if(mb.parentElement===hd)$('app').before(mb)}
+wideMQ.addEventListener('change',()=>{placeHour();placeModebar()})
+placeModebar()
 function setSide(off){$('app').classList.toggle('side-off',off);$('sideToggle').textContent=off?'▶':'◀ 입력 접기';$('sideToggle').setAttribute('aria-label',off?'입력 펼치기':'입력 접기');$('sideToggle').title=off?'입력 펼치기':'입력 접기';try{localStorage.setItem('saju.side',off?'off':'')}catch{}}
 $('sideToggle').onclick=()=>setSide(!$('app').classList.contains('side-off'))
 try{if(localStorage.getItem('saju.side')==='off')setSide(true)}catch{}
@@ -1039,7 +1057,7 @@ function runPillar(p,check){
  const foundText=found.map(f=>f.date+(hp===null?'':' '+f.from+'~'+f.to)).join(' / ')
  q('title').textContent=name+'의 사주 원국'
  const out=q('output')
- out.innerHTML='<div class=who><b>'+esc(name)+'</b><span class="'+(st.sex?'f':'m')+'">'+SEX[st.sex]+'</span></div><div class=ownmemo'+(memo?'':' hidden')+'>'+esc(memo)+'</div>'
+ out.innerHTML='<div class=who><b>'+esc(name)+'</b><span class="sx '+(st.sex?'f':'m')+'">'+SEX[st.sex]+'</span></div><div class=ownmemo'+(memo?'':' hidden')+'>'+esc(memo)+'</div>'
   +'<div class=sub>원국 직접 입력 · 생년월일 모름 · '+SEX[st.sex]+'</div>'
   +(found.length?'<div class=found><b>만세력에서 찾은 날</b> <small>(1921~2040년 · 표준시, 경도 보정 없음)</small>'+found.map((f,k)=>'<button type=button class=mini data-k="'+k+'">'+f.date+(hp===null?'':' '+f.from+'~'+f.to)+' · 이 날짜로 보기</button>').join('')+'</div>':'')
   +'<div class=chart></div>'
@@ -1136,7 +1154,7 @@ function run(p,step=0,check=false){
  st.clip=[name+' ('+SEX[st.sex]+')',info,note,pillars.map((n,j)=>labels[j]+' '+pair(n)).join(' / '),ohaeng,...warn].join('\n')
  const out=q('output')
  const memo=q('memo').value.trim()
- out.innerHTML='<div class=who><b>'+esc(name)+'</b><span class="'+(st.sex?'f':'m')+'">'+SEX[st.sex]+'</span></div><div class=ownmemo'+(memo?'':' hidden')+'>'+esc(memo)+'</div><div class=sub>'+info+'<br>'+note+'</div>'+warn.map(x=>'<div class=warn>'+hz(x)+'</div>').join('')+'<div class=chart></div><div class=term>'+term(i)+'<span>→</span>'+term(i+1)+'</div>'
+ out.innerHTML='<div class=who><b>'+esc(name)+'</b><span class=age></span><span class="sx '+(st.sex?'f':'m')+'">'+SEX[st.sex]+'</span></div><div class=ownmemo'+(memo?'':' hidden')+'>'+esc(memo)+'</div><div class=sub>'+info+'<br><small>'+note+'</small></div>'+warn.map(x=>'<div class=warn>'+hz(x)+'</div>').join('')+'<div class=chart></div><div class=term>'+term(i)+'<span>→</span>'+term(i+1)+'</div>'
  const luck=renderLuck(p,{pillars,kst,list,i,day,unknown,month,year})
  if(!step){st.originalWall=wall;st.originalUnknown=unknown}
  const solar=stamp(wall)
@@ -1876,19 +1894,19 @@ function drawChart(box,A){
  const heaven=p=>hz([...new Set(P.filter(q=>q&&q!==p).flatMap(q=>E.heaven(p.a,q.a).map(t=>S[q.a]+t)))].join(' '))||empty
  const links=(p,q)=>p===q?'<b>'+(q.j?'← ':'')+'('+hz(B[q.z])+')'+(q.j<3?' →':'')+'</b>':E.branch(p.z,q.z).join(',')||empty
  let html='<table class=book aria-label="사주 원국 상세"><tbody>'
- html+=row(p=>['시주','일주','월주','년주'][p.j]+'<br><small>'+s[p.a]+b[p.z]+'</small>','cap')
+ html+=row(p=>['시주','일주','월주','년주'][p.j],'cap')
  html+=row(heaven,'tint f3')
  html+=row(p=>p.j===1?'<strong class=me>일간(나)</strong>':A.star(p.a),'f0')
  html+=row(p=>square(p,0)+square(p,1),'boxes')
  html+=row(p=>A.branchStar(p.z),'f0')
  html+='<tr class=focusrow><td colspan=4><div class=focusviz></div></td></tr>'
- html+=row(p=>E.roots(p.z).map(c=>c?'<span>'+hz(S[s.indexOf(c)])+' <i class=f0>'+A.star(s.indexOf(c))+'</i></span>':'<span>– –</span>').join(''),'roots')
+ html+=row(p=>'<div class=rootsimple>'+hz(E.roots(p.z).filter(Boolean).map(c=>S[s.indexOf(c)]).join(''))+'</div><div class=rootdetail>'+E.roots(p.z).map(c=>c?'<span>'+hz(S[s.indexOf(c)])+' <i>'+A.star(s.indexOf(c))+'</i></span>':'<span>– –</span>').join('')+'</div>','roots')
  html+=row(p=>A.stage(p.z)+'<br><small>('+E.life(p.a,p.z)+')</small>','f2')
  html+=row(p=>E.NAEUM[p.n>>1],'naeum')
  for(const q of [P[1],P[2],P[0],P[3]])if(q)html+=row(p=>links(p,q),'links tint f3')
  html+='<tr><td colspan=4 class=counts>'+ohBar(A.counts)+'</td></tr>'
  html+='<tr><td colspan=4 class=meta>공망 [年]'+hz(A.vy)+' [日]'+hz(A.vd)+'　천을귀인 '+hz(A.noble)+'　월령 '+hz(A.ruler)+'</td></tr>'
- html+='<tr class=switchrow><td colspan=4><div class=switches>'+['십성','신살','12운성','형충회합'].map((name,j)=>'<label><input type=checkbox data-flag="'+j+'" '+(viewFlags[j]?'checked':'')+'>'+name+'</label>').join('')+'</div></td></tr>'
+ html+='<tr class=switchrow><td colspan=4><div class=switches>'+SWITCH_NAMES.map((name,j)=>'<label><input type=checkbox data-flag="'+j+'" '+(viewFlags[j]?'checked':'')+'>'+name+'</label>').join('')+'</div></td></tr>'
  html+=row(p=>{let v=(A.vy.includes(B[p.z])?'年':'')+(A.vd.includes(B[p.z])?'日':'');return v?'['+v+']공망':empty},'f1 clean')
  html+=row(p=>[A.sal(p.z,p.j),A.sal(p.z,4+A.db),P[0]?A.sal(p.z,4+P[0].z):empty].join('<br>'),'clean f1')
  html+=row(p=>E.signs(A.ds,p.a,p.z,A.noble).join('<br>')||empty,'blue clean f1')+'</tbody></table>'
@@ -1933,7 +1951,7 @@ function renderLuck(p,{pillars,kst,list,i,day,unknown,month,year}){
  let current=-1;while(current<9&&start(current+1)<=now)current++
  st.cur=current
  let chosen=Math.max(0,current),selected=sy,drelText=''
- p.q('output').querySelector('.sub').insertAdjacentHTML('beforeend','<br>세는나이 · '+(cy>=by?cy+'년 '+(cy-by+1)+'세':'출생 연도 1세'))
+ p.q('output').querySelector('.who .age').textContent=(cy>=by?(cy-by+1):1)+'세'   // 세는나이
  L.innerHTML='<div class=row><h2>대운 <span class=tag>'+(forward?'순행':'역행')+' · 10년 단위</span></h2><button type=button class=jump data-k=today>현재 운 보기</button></div><p>'+intro+'</p><div data-k=big class=strip></div><div class=summary data-k=range></div><div data-k=drel></div><div class="row annual"><h2>세운 <span class=tag>입춘 기준</span></h2><div class=nav><button type=button data-k=prev>‹ 이전 대운</button><button type=button data-k=next>다음 대운 ›</button></div></div><div class=strip data-k=small></div><div class=summary data-k=reading aria-live=polite></div><div data-k=srel></div>'+LUCK_LEGEND+'<small class=hint>출생 연도를 1세로 계산합니다. 대운을 선택하면 해당 기간의 세운이 표시됩니다. 붉은 숫자는 현재 운입니다.</small>'
  const card=(n,key,label,sub,on,live)=>luckCard(A,n,key,label,sub,on,live)
  function reveal(k){let el=lq(k),btn=el.querySelector('[aria-pressed=true]');if(btn)el.scrollLeft+=btn.getBoundingClientRect().left-el.getBoundingClientRect().left-(el.clientWidth-btn.offsetWidth)/2}
