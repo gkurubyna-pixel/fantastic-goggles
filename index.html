@@ -58,8 +58,15 @@ input[type=checkbox]{accent-color:#24594a;width:17px;height:17px}
 .picktabs button[aria-pressed=true]{background:#215849;border-color:#215849;color:#fff}
 .picktabs small{margin-left:auto;color:#5f6f67}
 .picklist{display:grid;gap:6px;max-height:60vh;overflow:auto;padding:2px}
-.pickcard{display:grid;gap:3px;text-align:left;border:1px solid #e3e8e2;border-radius:12px;background:#fff;padding:9px 11px;width:100%}
-.pickcard:hover,.pickcard:focus{border-color:#7fae95;background:#f6fbf7}
+.pickcard{border:1px solid #e3e8e2;border-radius:12px;background:#fff;overflow:hidden}
+.pickload{display:grid;gap:3px;text-align:left;border:none;background:none;padding:9px 11px 6px;width:100%}
+.pickload:hover,.pickload:focus-visible{background:#f6fbf7}
+.pc4{font-size:13px;color:#5a4a1e;background:#fbf3dc;border-radius:6px;padding:2px 7px;width:max-content;max-width:100%}
+.pickact{display:flex;gap:6px;justify-content:flex-end;padding:0 10px 8px}
+.pickact button,.pickmemo button{border:1px solid #d6ddd5;background:#fff;border-radius:8px;padding:5px 10px;font-size:13px;font-weight:700;color:#3f5048}
+.pickact .del{color:#9a3a2a;border-color:#ecc9c2}.pickact .del.sure{background:#9a3a2a;color:#fff;border-color:#9a3a2a}
+.pickmemo{display:flex;gap:6px;padding:0 10px 9px}.pickmemo input{flex:1;min-width:0;text-align:left;font-size:15px;padding:7px 9px}
+.pickmemo .go{width:auto;margin:0;padding:5px 12px;color:#fff}
 .pc1{display:flex;gap:6px;align-items:center}.pc1 b{font-size:16px}.pc1 small{font-size:12.5px}.pc1 small.f{color:#b23b55}.pc1 small.m{color:#2a5d9f}
 .pstar2{font:700 15px var(--sans);font-style:normal;color:#b07a00;padding:0;background:none}
 .pc2{display:flex;gap:8px;font:700 16px var(--serif)}.pc2 i{font-style:normal;display:inline-flex;align-items:baseline;gap:2px}.pc2 small{font:500 10.5px var(--sans);color:#6b7a72}
@@ -309,6 +316,7 @@ summary{cursor:pointer}
 .fvlegend span{display:inline-flex;align-items:center;gap:4px}
 .fvlegend i{width:12px;height:12px;border-radius:3px;border:1.5px solid;display:inline-block}
 .fvlegend i.ln{width:16px;height:4px;border:none;border-radius:2px}
+.fvdim{color:#6b7a72}
 
 /* 입력이 바뀌어 이전 결과가 된 상태 */
 .res.stale>.output,.res.stale>.luckbox,.res.stale>.relbox,.res.stale>.ambox,.res.stale>.strbox{opacity:.38;filter:grayscale(.6);pointer-events:none}
@@ -517,7 +525,7 @@ body.locked #shell{display:none}body:not(.locked) .gate{display:none}
 <dialog id=favDlg class=favdlg><div class=row><h2>★ 보관함</h2><button type=button aria-label=닫기 onclick="this.closest('dialog').close()">×</button></div>
 <p class=hint2>따로 관리하는 사주입니다. 사주기록의 중복 정리와 상관없이 남습니다. 그룹·메모는 칸을 벗어나면 저장됩니다.</p><div id=favFilter class=favfilter></div><datalist id=favGroupList></datalist><div id=favList></div></dialog>
 <dialog id=pickDlg class=pickdlg><div class=row><h2 id=pickTitle>사주 불러오기</h2><button type=button aria-label=닫기 onclick="this.closest('dialog').close()">×</button></div>
-<input id=pickQ type=search placeholder="이름·메모·그룹·일주(丙辰, 병진)·연도로 찾기" aria-label="사주 찾기" autocomplete=off>
+<input id=pickQ type=search placeholder="이름·메모·일주(병진)·연도 검색" aria-label="사주 찾기" autocomplete=off>
 <div class=picktabs id=pickTabs><button type=button data-t=all>전체</button><button type=button data-t=fav>★ 보관함</button><button type=button data-t=rec>최근 기록</button><small id=pickCount></small></div>
 <div id=pickList class=picklist></div></dialog>
 <dialog id=aiDlg class=aidlg><div class=row><h2 id=aiTitle>AI 프롬프트</h2><button type=button aria-label=닫기 onclick="this.closest('dialog').close()">×</button></div>
@@ -701,9 +709,11 @@ function renderPick(){
  const hit=all.filter(x=>{const h=pickHay(x.r);return terms.every(t=>h.includes(t))})
  for(const b of $('pickTabs').children)b.setAttribute('aria-pressed',b.dataset.t===pickTab)
  $('pickCount').textContent=hit.length+'건'+(hit.length>100?' (앞 100건만 표시)':'')
- $('pickList').innerHTML=hit.slice(0,100).map(({r,v,fav})=>'<button type=button class=pickcard data-v="'+v+'"><span class=pc1>'+(fav?'<em class=pstar2>★</em>':'')+'<b>'+esc(r.name)+'</b><small class="'+(r.sex==='여자'?'f':'m')+'">'+esc(r.sex)+'</small>'+(r.group?'<em class=favg>'+esc(r.group)+'</em>':'')+'</span>'
+ $('pickList').innerHTML=hit.slice(0,100).map(({r,v,fav})=>'<div class=pickcard data-v="'+v+'"><button type=button class=pickload aria-label="'+esc(r.name)+' 불러오기"><span class=pc1>'+(fav?'<em class=pstar2>★</em>':'')+'<b>'+esc(r.name)+'</b><small class="'+(r.sex==='여자'?'f':'m')+'">'+esc(r.sex)+'</small>'+(r.group?'<em class=favg>'+esc(r.group)+'</em>':'')+'</span>'
   +'<span class=pc2>'+[r.hourP,r.dayP,r.monthP,r.yearP].map((g,j)=>'<i><small>'+'시일월연'[j]+'</small>'+hz(esc(g))+'</i>').join('')+'</span>'
-  +'<span class=pc3>'+esc(r.input.replace(/^양력 /,''))+(r.memo?' · '+esc(r.memo):'')+'</span></button>').join('')||'<p class=empty>'+(all.length?'찾는 사주가 없습니다.':'아직 불러올 사주가 없습니다.')+'</p>'
+  +'<span class=pc3>'+esc(r.input.replace(/^양력 /,''))+'</span>'+(r.memo?'<span class=pc4>'+esc(r.memo)+'</span>':'')+'</button>'
+  +'<div class=pickact><button type=button data-act=memo>'+(r.memo?'메모 고치기':'메모 추가')+'</button><button type=button data-act=del class=del>'+(fav?'보관 해제':'기록 삭제')+'</button></div>'
+  +'<div class=pickmemo hidden><input maxlength=100 placeholder="메모 (관계·특징 등)" value="'+esc(r.memo||'')+'"><button type=button data-act=save class=go>저장</button><button type=button data-act=cancel>취소</button></div></div>').join('')||'<p class=empty>'+(all.length?'찾는 사주가 없습니다.':'아직 불러올 사주가 없습니다.')+'</p>'
 }
 function openPick(p){
  pickFor=p
@@ -713,8 +723,31 @@ function openPick(p){
 }
 $('pickQ').oninput=renderPick
 $('pickTabs').onclick=e=>{const b=e.target.closest('button');if(b){pickTab=b.dataset.t;renderPick()}}
-$('pickList').onclick=e=>{const b=e.target.closest('.pickcard');if(!b||!pickFor)return
- const v=b.dataset.v,r=v[0]==='f'?favs[+v.slice(1)]:pastList[+v.slice(1)];$('pickDlg').close();if(r)applyRecord(pickFor,r)}
+const pickRec=card=>{const v=card.dataset.v;return {fav:v[0]==='f',r:v[0]==='f'?favs[+v.slice(1)]:pastList[+v.slice(1)]}}
+$('pickList').onclick=async e=>{
+ const card=e.target.closest('.pickcard');if(!card)return
+ const {fav,r}=pickRec(card);if(!r)return
+ if(e.target.closest('.pickload')){if(!pickFor)return;$('pickDlg').close();applyRecord(pickFor,r);return}
+ const b=e.target.closest('button[data-act]');if(!b)return
+ const act=b.dataset.act,box=card.querySelector('.pickmemo'),inp=box.querySelector('input')
+ if(act==='memo'){box.hidden=false;card.querySelector('.pickact').hidden=true;inp.focus();inp.select();return}
+ if(act==='cancel'){box.hidden=true;card.querySelector('.pickact').hidden=false;inp.value=r.memo||'';return}
+ if(act==='del'&&!b.dataset.sure){   // 한 번 더 눌러야 지운다
+  b.dataset.sure=1;b.textContent=fav?'한 번 더 누르면 보관 해제':'한 번 더 누르면 삭제';b.classList.add('sure')
+  setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent=fav?'보관 해제':'기록 삭제';b.classList.remove('sure')}},3500);return}
+ b.disabled=true
+ try{
+  const key=r.key||sajuKey(r)
+  if(act==='save'){const memo=inp.value.trim()
+   if(fav)setFavs((await api({action:'favMemo',key,memo})).favs);else setHistory((await api({action:'recMemo',key,memo})).list)
+   // 지금 화면에 띄운 같은 사주의 메모 칸도 맞춘다
+   if(!fav)for(const p of P)if(p.st.rec&&sajuKey(p.st.rec)===key){p.q('memo').value=memo;p.st.rec.memo=memo;const m=p.q('output').querySelector('.ownmemo');if(m){m.textContent=memo;m.hidden=!memo}}}
+  else if(act==='del'){
+   if(fav)setFavs((await api({action:'favDel',key})).favs);else setHistory((await api({action:'recDel',key})).list)}
+  renderPick()
+ }catch(err){b.disabled=false;alert((act==='del'?'삭제':'메모 저장')+'하지 못했습니다: '+err.message+(/알 수 없는 요청/.test(err.message)?'\nCode.gs를 새 버전으로 다시 배포했는지 확인하세요.':''))}
+}
+$('pickList').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.pickmemo input')){e.preventDefault();e.target.closest('.pickmemo').querySelector('[data-act=save]').click()}})
 function setHistory(list){if(Array.isArray(list)){pastList=list;P.forEach(fillHistory);if($('pickDlg').open)renderPick()}}
 async function loadHistory(){if(!token)return;try{const j=await api({action:'list'});setHistory(j.list);setFavs(j.favs)}catch{}}
 /** 기록 하나를 입력칸에 채운다. 예전 줄(입력값 열 없음)은 입력 문구를 읽어 채운다 */
@@ -1688,27 +1721,15 @@ function ohBar(counts){
 /* ---------- 원국 표 그리기 ---------- */
 /* ---------- 글자 하나 눌러 관계 보기 (시각화) ---------- */
 /* 고른 글자 기준으로 다른 글자 칸을 '오행 관계'로 칠하고, 합·충·형 같은 작용만 곡선으로 잇는다 */
-const FV_KIND=[ // 다른 글자의 오행이 고른 글자에 대해 …
- {w:'같은 편',bg:'#e2e8f0',fg:'#2f4256'},
- {w:'나를 도움',bg:'#d3eedd',fg:'#14513a'},
- {w:'내가 도움',bg:'#dcefee',fg:'#1b5757'},
- {w:'내가 누름',bg:'#fbe9c6',fg:'#744a06'},
- {w:'나를 누름',bg:'#f7dada',fg:'#8a2a22'}]
-const fvKind=(me,o)=>o===me?0:o===(me+4)%5?1:o===(me+1)%5?2:o===(me+2)%5?3:4
-REL.COLOR.root='#2f6f4f'
-const FV_ORDER=['chung','hyung','hap','wg','ph','am','root']
-const FV_NAME={chung:'충',hyung:'형',hap:'합',wg:'원진·귀문',ph:'파·해',am:'암합',root:'뿌리'}
+const FV_ORDER=['chung','hyung','hap','wg','ph']
+const FV_NAME={chung:'충',hyung:'형',hap:'합',wg:'원진·귀문',ph:'파·해'}
 const fvElem=(p,r)=>r?E.bElem(p.z):p.a>>1
 const fvChar=(p,r)=>r?han[1][p.z]:han[0][p.a]
-/** 두 글자 사이 특별한 작용: [{cat,s}] */
+/** 두 글자 사이 작용: 아래 '간지의 작용' 표와 같은 범위(천간합·천간충, 지지 합·충·형·파·해·원진·귀문)만. 천간–지지는 잇지 않는다 */
 function fvLinks(p,r,q,t){
  const out=[]
  if(!r&&!t)for(const x of E.stemPair(p.a,q.a))out.push({cat:relCat(x.k),s:x.k==='천간합'?x.s:'충'})
- if(r&&t){
-  for(const x of E.branchPair(p.z,q.z))if(x.k!=='우합')out.push({cat:relCat(x.k),s:x.k==='충'?'충':x.s})
-  for(const x of E.amBranch(p.z,q.z))if(amRank(x)<2)out.push({cat:'am',s:'암합'})
- }
- if(r!==t){const [s,b]=r?[q,p]:[p,q];if(E.hiddenDays(b.z).some(h=>h.s>>1===s.a>>1))out.push({cat:'root',s:'뿌리'})}
+ if(r&&t)for(const x of E.branchPair(p.z,q.z))if(x.k!=='우합')out.push({cat:relCat(x.k),s:x.k==='충'?'충':x.s})
  return out
 }
 /** people: [{A,name}], sel: {k,j,r} */
@@ -1718,10 +1739,10 @@ function focusSvg(people,sel){
  const cx=(k,j)=>x0+k*(4*pitch+gapP)+j*pitch+T/2
  const me=people[sel.k].A.P[sel.j],meE=fvElem(me,sel.r),mx=cx(sel.k,sel.j)
  // 1) 관계 모으기
- const items=[];let count=[0,0,0,0,0],cats=new Set()
+ const items=[];let cats=new Set()
  people.forEach(({A},k)=>A.P.forEach((p,j)=>[0,1].forEach(r=>{
   const isMe=k===sel.k&&j===sel.j&&r===sel.r,it={k,j,r,p,isMe,L:[]}
-  if(p&&!isMe){it.kd=fvKind(meE,fvElem(p,r));count[it.kd]++
+  if(p&&!isMe){
    it.L=fvLinks(me,sel.r,p,r).sort((a,b)=>FV_ORDER.indexOf(a.cat)-FV_ORDER.indexOf(b.cat));it.L.forEach(l=>cats.add(l.cat))
    const seen=new Set();it.L=it.L.filter(l=>!seen.has(l.s)&&seen.add(l.s))}
   items.push(it)})))
@@ -1737,18 +1758,17 @@ function focusSvg(people,sel){
  for(const it of items){
   const {k,j,r,p,isMe}=it,x=cx(k,j)-T/2,y=r?y1:y0
   if(!p){tiles+='<rect x="'+x+'" y="'+y+'" width="'+T+'" height="'+T+'" rx="8" fill="none" stroke="#c9d0ca" stroke-dasharray="4 3"/><text x="'+(x+T/2)+'" y="'+(y+T/2+5)+'" text-anchor="middle" font-size="13" fill="#9aa59f">?</text>';continue}
-  let bg,fg,word=''
-  if(isMe)[bg,fg]=ELC[fvElem(p,r)];else{({bg,fg}=FV_KIND[it.kd]);word=FV_KIND[it.kd].w}
-  const ring=isMe?' stroke="#1c312b" stroke-width="3"':it.L.length?' stroke="'+REL.COLOR[it.L[0].cat]+'" stroke-width="2.2"':' stroke="rgba(28,49,43,.12)"'
-  tiles+='<g class=fvt data-k="'+k+'" data-j="'+j+'" data-r="'+r+'" style="cursor:pointer"><rect x="'+x+'" y="'+y+'" width="'+T+'" height="'+T+'" rx="8" fill="'+bg+'"'+ring+'/>'
-   +'<text x="'+(x+T/2)+'" y="'+(y+(duo?T/2+7:T/2+(word?3:9)))+'" text-anchor="middle" font-size="'+(duo?20:27)+'" font-weight="700" fill="'+fg+'" font-family="serif">'+fvChar(p,r)+'</text>'
-   +(!duo&&word?'<text x="'+(x+T/2)+'" y="'+(y+T-6)+'" text-anchor="middle" font-size="9.5" font-weight="700" fill="'+fg+'">'+word+'</text>':'')+'</g>'
+  // 글자 칸은 원국 표와 같은 오행 색. 작용이 없는 글자는 흐리게
+  const [bg,fg]=ELC[fvElem(p,r)],on=isMe||it.L.length
+  const ring=isMe?' stroke="#1c312b" stroke-width="3.5"':it.L.length?' stroke="'+REL.COLOR[it.L[0].cat]+'" stroke-width="2.6"':' stroke="rgba(28,49,43,.15)"'
+  tiles+='<g class=fvt data-k="'+k+'" data-j="'+j+'" data-r="'+r+'" style="cursor:pointer" opacity="'+(on?1:.3)+'"><rect x="'+x+'" y="'+y+'" width="'+T+'" height="'+T+'" rx="8" fill="'+bg+'"'+ring+'/>'
+   +'<text x="'+(x+T/2)+'" y="'+(y+(duo?T/2+7:T/2+9))+'" text-anchor="middle" font-size="'+(duo?20:27)+'" font-weight="700" fill="'+fg+'" font-family="serif">'+fvChar(p,r)+'</text></g>'
   if(isMe||!it.L.length)continue
-  const col=REL.COLOR[it.L[0].cat],tx=cx(k,j),ty=cy(r),dash=it.L.every(l=>l.cat==='root')?' stroke-dasharray="5 4"':''
+  const col=REL.COLOR[it.L[0].cat],tx=cx(k,j),ty=cy(r),dash=''
   let d
   if(r===sel.r){const h=arcH(it),ey=r?my+T/2:my-T/2,cY=r?ey+h:ey-h;d='M'+mx+' '+ey+' Q'+((mx+tx)/2)+' '+cY+' '+tx+' '+ey}
   else{const sy=sel.r?my-T/2:my+T/2,ey=r?ty-T/2:ty+T/2,ym=(sy+ey)/2;d='M'+mx+' '+sy+' C'+mx+' '+ym+' '+tx+' '+ym+' '+tx+' '+ey}
-  lines+='<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="'+(it.L[0].cat==='root'?2:2.6)+'"'+dash+' stroke-linecap="round" opacity=".85"/>'
+  lines+='<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="2.8"'+dash+' stroke-linecap="round" opacity=".9"/>'
   it.L.forEach((l,n)=>{const txt=duo?l.s.replace(' ',''):l.s,w=Math.max(26,txt.length*(duo?10.5:11.5)+8),c=REL.COLOR[l.cat],py=r?y+T+4+n*PH:y-4-(n+1)*PH+2
    pills+='<rect x="'+(tx-w/2)+'" y="'+py+'" width="'+w+'" height="'+(PH-2)+'" rx="7.5" fill="#fff" stroke="'+c+'" stroke-width="1.4"/><text x="'+tx+'" y="'+(py+11.5)+'" text-anchor="middle" font-size="'+(duo?10.5:11.5)+'" font-weight="800" fill="'+c+'">'+txt+'</text>'})
  }
@@ -1756,14 +1776,14 @@ function focusSvg(people,sel){
  const who=duo?esc(people[sel.k].name)+'의 ':''
  return {svg:'<svg class="relsvg fvsvg" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role=img aria-label="고른 글자와 다른 글자의 관계">'+lines+tiles+pills+'</svg>',
   head:who+pos+' <b class="hz h'+meE+'">'+fvChar(me,sel.r)+'</b> 기준',
-  legend:FV_KIND.map((k,i)=>count[i]?'<span><i style="background:'+k.bg+';border-color:'+k.fg+'"></i>'+k.w+' '+count[i]+'</span>':'').join('')
-   +[...cats].sort((a,b)=>FV_ORDER.indexOf(a)-FV_ORDER.indexOf(b)).map(c=>'<span><i class=ln style="background:'+REL.COLOR[c]+'"></i>'+FV_NAME[c]+'</span>').join('')}
+  legend:cats.size?[...cats].sort((a,b)=>FV_ORDER.indexOf(a)-FV_ORDER.indexOf(b)).map(c=>'<span><i class=ln style="background:'+REL.COLOR[c]+'"></i>'+FV_NAME[c]+'</span>').join('')+'<span class=fvdim>흐린 글자: 작용 없음</span>'
+   :'<span class=fvdim>'+(sel.r?'다른 지지와 합·충·형·파·해·원진이 없습니다.':'다른 천간과 합·충이 없습니다.')+'</span>'}
 }
 /** box 안의 .focusviz에 그린다. 같은 글자를 다시 누르면 닫는다 */
 function focusRender(box,people,sel){
  const fv=box.querySelector('.focusviz');if(!fv)return
  box.querySelectorAll('.picked').forEach(e=>e.classList.remove('picked'))
- if(!sel){fv.innerHTML='<p class=fvhint>글자를 누르면 다른 글자와의 관계를 그림으로 보여 줍니다.</p>';fv.dataset.sel='';return}
+ if(!sel){fv.innerHTML='<p class=fvhint>글자를 누르면 그 글자의 합·충·형·파·해·원진을 그림으로 보여 줍니다.</p>';fv.dataset.sel='';return}
  box.querySelector('[data-fk="'+sel.k+'"][data-fj="'+sel.j+'"][data-fr="'+sel.r+'"]')?.classList.add('picked')
  const o=focusSvg(people,sel)
  fv.dataset.sel=[sel.k,sel.j,sel.r].join()
