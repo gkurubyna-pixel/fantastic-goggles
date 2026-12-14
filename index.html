@@ -742,7 +742,8 @@ const P=[0,1].map(i=>{
  q('fav').onclick=()=>toggleFav(p)
  q('ai').onclick=()=>openPrompt(p)
  q('copy').onclick=async()=>{const b=q('copy');try{await navigator.clipboard.writeText(p.st.clip);b.textContent='복사 완료';setTimeout(()=>b.textContent='결과 복사',1700)}catch{prompt('결과를 선택해 복사하세요.',p.st.clip)}}
- q('png1').onclick=()=>exportPng(stage=>stage.append(head(),cleanClone(q('output')),cleanClone(q('rel')),cleanClone(q('am')),cleanClone(q('str'))),560,p.st.name+'_원국')
+ // 원국 PNG: 화면 가운데(원국) 칸에 보이는 내용만 한 장으로. 간지 작용·암합·일간의 힘은 넣지 않는다
+ q('png1').onclick=()=>exportPng(stage=>stage.append(cleanClone(q('output'))),520,p.st.name+'_원국')
  q('png2').onclick=()=>exportPng(stage=>stage.append(head(p),cleanClone(q('luck'))),660,p.st.name+'_대운')
  setSex(i);setCal(false);setHow(0)
  return p
